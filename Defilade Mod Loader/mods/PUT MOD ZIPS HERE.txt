@@ -1,0 +1,1 @@
+Put a mod's .zip file in this folder (don't unzip it), start Defilade, then switch the mod on in MODS.
