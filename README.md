@@ -3,7 +3,7 @@
 Adds a **MODS** screen to Defilade, so you can add mods and switch them on and off.
 Also here: **Doug's Menu UI**, a mod that makes the game's menus clearer.
 
-Windows only. Made for Defilade Early Access v0.1.261.
+Windows only. Made for Defilade Early Access v0.1.261. What's new in each update: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install the mod loader (2 steps)
 
