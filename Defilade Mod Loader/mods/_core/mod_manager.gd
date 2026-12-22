@@ -32,6 +32,9 @@ var _mods_view: ScrollContainer
 var _logs_view: RichTextLabel
 var _mods_actions: Array[Control] = []
 var _logs_actions: Array[Control] = []
+var _detail := ""         # id of the mod whose details are open
+var _detail_view: VBoxContainer
+var _detail_row = null    # that mod's card in the list, put back in _rows afterwards
 
 
 func _ready() -> void:
@@ -50,7 +53,9 @@ func _input(event: InputEvent) -> void:
 	if visible:
 		# Other keys go to the search box; the game's menu is paused while this is open.
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-			if _search.has_focus() and _search.text != "":
+			if _detail != "":
+				_close_detail()
+			elif _search.has_focus() and _search.text != "":
 				_search.clear()
 				_on_search()
 			else:
@@ -206,7 +211,7 @@ func _is_word_char(c: String) -> bool:
 # ---------------------------------------------------------------- actions
 
 func _toggle(id: String, on: bool) -> void:
-	loader.set_enabled(id, on)
+	var others: Array = loader.set_enabled(id, on)
 	var m: Dictionary = loader.mods[id]
 	if on and m["error"] != "":
 		var err: String = m["error"]
@@ -217,7 +222,13 @@ func _toggle(id: String, on: bool) -> void:
 		_set_status("%s couldn't start: %s." % [m["name"], err], false)
 	else:
 		_apply_row_state(id, on)
-		_set_status("%s is %s." % [m["name"], "on" if on else "off"], true)
+		var also := ""
+		for other in others:
+			if _rows.has(other):
+				_rows[other]["switch"].set_on(on)
+				_apply_row_state(other, on)
+			also += ", and so is %s, %s" % [loader.mods[other]["name"], "which it needs" if on else "which needs it"]
+		_set_status("%s is %s%s." % [m["name"], "on" if on else "off", also], true)
 	_update_count()
 
 
@@ -260,9 +271,70 @@ func _set_status(text: String, ok: bool) -> void:
 	_status.add_theme_color_override("font_color", DIM if ok else BAD)
 
 
+# ---------------------------------------------------------------- one mod's details
+
+## What a mod does, point by point ("details" in its mod.json), and its own CHANGELOG.md.
+func _open_detail(id: String) -> void:
+	_drop_detail()
+	_detail = id
+	_detail_row = _rows.get(id)
+	_detail_view = VBoxContainer.new()
+	_detail_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_detail_view.add_theme_constant_override("separation", 12)
+	_logs_view.get_parent().add_child(_detail_view)
+	_logs_view.get_parent().move_child(_detail_view, _logs_view.get_index() + 1)
+	var m: Dictionary = loader.mods[id]
+	var back := _button("‹  BACK", _close_detail)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_detail_view.add_child(back)
+	_detail_view.add_child(_row(id, m, false))
+	var text := make_log()
+	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	text.text = _detail_text(m)
+	_detail_view.add_child(text)
+	_set_status("", true)
+	_detail_only()
+
+
+func _detail_text(m: Dictionary) -> String:
+	var head := "[font_size=16][color=#%s]%%s[/color][/font_size]\n" % TEXT.to_html(false)
+	var out := head % "WHAT IT DOES"
+	var points: Array = m["details"] if not m["details"].is_empty() else [m["description"] if m["description"] != "" else "No description."]
+	out += loader.updater.markdown("\n".join(points.map(func(d): return "- " + str(d))))
+	var log := FileAccess.get_file_as_string(str(m["path"]).path_join("CHANGELOG.md")).strip_edges()
+	out += "\n\n" + head % "CHANGELOG"
+	return out + (loader.updater.markdown(log) if log != "" else "This mod has no changelog.")
+
+
+## Hides everything but the open details.
+func _detail_only() -> void:
+	for v in [_mods_view, _logs_view, _search, _count] + _mods_actions + _logs_actions:
+		v.visible = false
+	for k in _extra:
+		_extra[k]["view"].visible = false
+
+
+func _close_detail() -> void:
+	_show_tab(_tab)
+
+
+func _drop_detail() -> void:
+	if _detail == "":
+		return
+	if _detail_row != null and is_instance_valid(_detail_row["switch"]):
+		_rows[_detail] = _detail_row
+		_detail_row["switch"].set_on(loader.mods[_detail]["enabled"], false)
+		_apply_row_state(_detail, loader.mods[_detail]["enabled"])
+	_detail_row = null
+	_detail = ""
+	_detail_view.queue_free()
+
+
 # ---------------------------------------------------------------- tabs and logs
 
-func _show_tab(key: String) -> void:
+func _show_tab(key: String, keep_detail := false) -> void:
+	if not keep_detail:
+		_drop_detail()
 	_tab = key
 	var logs := key == "logs"
 	var mods_tab := key == "mods"
@@ -288,7 +360,9 @@ func _show_tab(key: String) -> void:
 		e["button"].add_theme_color_override("font_color", TEXT if on else DIM)
 	_search.placeholder_text = "Search logs" if logs else "Search mods"
 	_set_status("", true)
-	if mods_tab or logs:
+	if _detail != "":   # a mod's details take the place of the tab
+		_detail_only()
+	elif mods_tab or logs:
 		_on_search()
 	else:
 		for tab in loader.tabs:
@@ -328,7 +402,7 @@ func tabs_changed() -> void:
 			_extra.erase(k)
 			if _tab == k:
 				_show_tab("mods")
-	_show_tab(_tab)
+	_show_tab(_tab, true)
 
 
 ## A mod whose mod.json has "tab" gets its own tab, there even while it's off: a card
@@ -383,6 +457,26 @@ func make_label(text: String, size: int, color: Color) -> Label:
 
 func make_button(text: String, cb: Callable) -> Button:
 	return _button(text, cb)
+
+
+func make_switch(on: bool, cb: Callable) -> Control:
+	var sw := ToggleSwitch.new(on)
+	sw.toggled.connect(cb)
+	return sw
+
+
+## A scrolling, selectable text box like the LOGS one.
+func make_log() -> RichTextLabel:
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.selection_enabled = true
+	t.focus_mode = Control.FOCUS_NONE
+	t.add_theme_font_size_override("normal_font_size", 13)
+	t.add_theme_constant_override("line_separation", 5)
+	t.add_theme_color_override("default_color", DIM)
+	t.add_theme_color_override("selection_color", Color(GOLD, 0.35))
+	t.add_theme_stylebox_override("normal", _box(Color(0, 0, 0, 0.25), Color(1, 1, 1, 0.08), 1, 14, 12))
+	return t
 
 
 func _on_search() -> void:
@@ -570,13 +664,23 @@ func _build() -> void:
 	add_child(_dialog)
 
 
-func _row(id: String, m: Dictionary) -> Control:
+## A mod's card. In the list, a click anywhere but the switch opens its details.
+func _row(id: String, m: Dictionary, opens := true) -> Control:
 	var on: bool = m["enabled"]
 	var card := PanelContainer.new()
 	var edge := _box(Color(1, 1, 1, 0.035), Color(0, 0, 0, 0), 0, 16, 12)
 	edge.border_width_left = 3
 	edge.border_color = GOLD if on else EDGE_OFF
 	card.add_theme_stylebox_override("panel", edge)
+	if opens:
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		card.mouse_entered.connect(func(): edge.bg_color = Color(1, 1, 1, 0.075))
+		card.mouse_exited.connect(func(): edge.bg_color = Color(1, 1, 1, 0.035))
+		card.gui_input.connect(func(e):
+			if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT and Rect2(Vector2.ZERO, card.size).has_point(e.position):
+				card.accept_event()
+				_open_detail(id))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 20)
@@ -598,10 +702,20 @@ func _row(id: String, m: Dictionary) -> Control:
 		var a := _label("by " + str(m["author"]), 12, DIM)
 		a.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		top.add_child(a)
+	if opens:
+		var more := _label("DETAILS  ›", 11, GOLD)
+		more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(more)
 
 	var desc := _label(m["description"] if m["description"] != "" else "No description.", 13, DIM)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(desc)
+
+	var needs := PackedStringArray()
+	for other in m.get("requires", {}):
+		needs.append(str(loader.mods[other]["name"]) if loader.mods.has(other) else loader._nice(str(other)))
+	if needs.size():
+		info.add_child(_label("Needs " + " and ".join(needs), 12, GOLD))
 
 	var err := _label("Problem: " + str(m["error"]), 12, BAD)
 	err.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -688,6 +802,7 @@ func _pill(text: String) -> PanelContainer:
 	var sb := _box(Color(0, 0, 0, 0), GOLD, 1, 8, 1)
 	sb.set_corner_radius_all(9)
 	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(_label(text, 11, GOLD))
 	return p
 

@@ -3,10 +3,13 @@ setlocal
 cd /d "%~dp0"
 title Defilade Mod Loader - uninstall
 
-set "DLL=libgodotsteam.windows.template_release.x86_64.dll"
-set "ORIG=libgodotsteam.original.dll"
+set "GAME=%CD%"
+if not exist "Defilade.exe" if exist "..\Defilade.exe" for %%I in ("..") do set "GAME=%%~fI"
+if not exist "%GAME%\Defilade.exe" for /f "usebackq delims=" %%I in (`powershell -NoProfile -ExecutionPolicy Bypass -Command ". '.\modloader\find_game.ps1'; Find-DefiladeFolder"`) do set "GAME=%%I"
+set "DLL=%GAME%\libgodotsteam.windows.template_release.x86_64.dll"
+set "ORIG=%GAME%\libgodotsteam.original.dll"
 
-tasklist /fi "imagename eq Defilade.exe" 2>nul | find /i "Defilade.exe" >nul
+"%SystemRoot%\System32\tasklist.exe" /fi "imagename eq Defilade.exe" 2>nul | "%SystemRoot%\System32\find.exe" /i "Defilade.exe" >nul
 if not errorlevel 1 (
   echo Defilade is running. Close the game, then run this again.
   goto :end

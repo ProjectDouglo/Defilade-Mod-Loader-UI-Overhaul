@@ -7,7 +7,10 @@ extends Node
 ## A mod is a folder with:
 ##   mod.json  {"id", "name", "version", "author", "description", "entry": "main.gd",
 ##              "tab": "TITLE" (optional: a tool shown as its own MODS-screen tab with its
-##              on/off switch there, instead of in the mod list)}
+##              on/off switch there, instead of in the mod list),
+##              "requires": {"other_mod_id": "1.2.0"} (optional: mods this one can't work
+##              without, with the oldest version that will do; they are switched on with
+##              it, and it is switched off with them)}
 ## Every mod starts switched off. The player's on/off choice for each mod is saved in
 ## mods.cfg and used on every later launch, also after the mod updates.
 ##   main.gd   a script that extends Node. Optional hooks it can define:
@@ -23,7 +26,7 @@ extends Node
 
 signal log_added
 
-const VERSION := "0.4.0"
+const VERSION := "0.5.0"
 const MENU_MARKERS := ["SINGLE PLAYER", "MULTIPLAYER", "OPTIONS", "QUIT"]
 # Words that identify the in-game Esc menu's buttons.
 const PAUSE_SETTINGS := ["OPTIONS", "SETTINGS"]
@@ -40,7 +43,9 @@ var menu_button: Button           # MODS in the main menu
 var pause_container: Control      # in-game Esc menu list
 var pause_button: Button          # MODS in the Esc menu
 var manager                       # _core/mod_manager.gd (CanvasLayer)
+var updater                       # _core/updater.gd (the UPDATES tab)
 var log_entries: Array = []       # {"time", "level": info|warn|error, "source", "text"}
+var notices: Array = []           # lines for the main menu, besides mods that failed to start
 var tabs: Array = []              # extra MODS-screen tabs added by mods (see add_tab)
 
 var _cfg := ConfigFile.new()
@@ -55,7 +60,10 @@ var _muted_copy := {}             # game Button -> the plain style shown in its 
 var _scene: Node                  # last current_scene seen, for on_scene_changed
 var _pause_scan_left := 0.0
 var _pause_tick := 0.0
+var _pause_was_open := false
 var _pause_diags := 3             # temporary: times to record the Esc menu layout if not found
+var _note: CanvasLayer            # the message on the main menu
+var _note_shut := ""              # the message the player closed
 var _hl_logs := 3                 # temporary: times to record how the game highlights its items
 
 
@@ -63,6 +71,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mods_dir = OS.get_executable_path().get_base_dir().path_join("mods")
 	_cfg_path = mods_dir.path_join("mods.cfg")
+	if not FileAccess.file_exists(_cfg_path):   # a fresh install: updates come by themselves
+		_cfg.set_value("updates", "auto", true)
+		_cfg.save(_cfg_path)
 	_cfg.load(_cfg_path)
 	_start_capture()
 	log_info("loader", "Mod loader %s started. Mods folder: %s" % [VERSION, mods_dir])
@@ -80,7 +91,18 @@ func _ready() -> void:
 	_install_bundled()
 	for id in order:
 		if mods[id]["enabled"]:
+			for other in _switch_on_needs(id):
+				notices.append("%s was switched on, because %s needs it." % [mods[other]["name"], mods[id]["name"]])
 			start_mod(id)
+
+	var us = ResourceLoader.load(mods_dir.path_join("_core/updater.gd"), "", ResourceLoader.CACHE_MODE_IGNORE)
+	if us and us.can_instantiate() and manager:
+		updater = us.new()
+		updater.name = "Updater"
+		updater.loader = self
+		add_child(updater)
+	else:
+		log_error("loader", "Couldn't load the updater (_core/updater.gd).")
 
 
 # Mod zips: dropped into mods/ by the player, or shipped in mods/_bundled. Each is
@@ -156,6 +178,8 @@ func _process(delta: float) -> void:
 		_keep_manager_on_top()
 		if not _menu_ok():
 			_find_menu()
+		_show_notices()
+	_watch_pause()
 	if _pause_scan_left > 0.0:
 		_pause_scan_left -= delta
 		_pause_tick -= delta
@@ -284,7 +308,7 @@ func scan() -> void:
 func read_manifest(path: String) -> Dictionary:
 	var folder := path.get_base_dir().get_file()
 	var info := {"id": folder, "name": folder, "version": "?", "author": "", "description": "",
-		"entry": "main.gd", "tab": "", "path": path.get_base_dir(), "error": "", "broken": false, "node": null, "enabled": false}
+		"entry": "main.gd", "tab": "", "path": path.get_base_dir(), "error": "", "broken": false, "node": null, "enabled": false, "requires": {}, "details": []}
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_DICTIONARY:
 		info["error"] = "mod.json isn't valid JSON"
@@ -294,6 +318,10 @@ func read_manifest(path: String) -> Dictionary:
 	for k in ["id", "name", "version", "author", "description", "entry", "tab"]:
 		if data.has(k):
 			info[k] = str(data[k])
+	if data.get("requires") is Dictionary:
+		info["requires"] = data["requires"]
+	if data.get("details") is Array:
+		info["details"] = data["details"]   # points for its page in MODS
 	if not _valid_id(info["id"]):
 		log_error(folder, "Its id \"%s\" may only use letters, numbers, - and _." % info["id"])
 		info["error"] = "its id may only use letters, numbers, - and _"
@@ -302,18 +330,84 @@ func read_manifest(path: String) -> Dictionary:
 	return info
 
 
-func set_enabled(id: String, on: bool) -> void:
+## Switches a mod on or off, and with it the mods it needs or that need it.
+## Returns the ids of the others that were switched.
+func set_enabled(id: String, on: bool) -> Array:
+	var others := []
 	if not mods.has(id):
-		return
+		return others
+	if on:
+		if missing_need(id) == "":
+			others = _switch_on_needs(id)
+		_set_flag(id, true)
+		start_mod(id)
+	else:
+		for other in order:
+			if other != id and mods[other]["enabled"] and _needs(other).has(id):
+				_switch_off(other)
+				others.append(other)
+				log_info("loader", "%s was switched off, because it needs %s." % [mods[other]["name"], mods[id]["name"]])
+		_switch_off(id)
+	return others
+
+
+func _switch_off(id: String) -> void:
+	_set_flag(id, false)
+	stop_mod(id)
+	if not mods[id]["broken"]:
+		mods[id]["error"] = ""
+
+
+func _set_flag(id: String, on: bool) -> void:
 	mods[id]["enabled"] = on
 	_cfg.set_value("enabled", id, on)
 	_cfg.save(_cfg_path)
-	if on:
-		start_mod(id)
-	else:
-		stop_mod(id)
-		if not mods[id]["broken"]:
-			mods[id]["error"] = ""
+
+
+## Every mod this one can't work without, those they need included, first things first.
+func _needs(id: String, seen: Array = []) -> Array:
+	var out := []
+	for other in mods[id]["requires"] if mods.has(id) else {}:
+		if other == id or seen.has(other):
+			continue
+		seen.append(other)
+		out.append_array(_needs(other, seen))
+		out.append(str(other))
+	return out
+
+
+## Why a mod can't have what it needs ("it needs X, which isn't installed"), or "".
+func missing_need(id: String) -> String:
+	for who in [id] + _needs(id):
+		if not mods.has(who):
+			continue   # said below, by the mod that asks for it
+		for other in mods[who]["requires"]:
+			var oldest := str(mods[who]["requires"][other])
+			if not mods.has(other):
+				return "it needs %s, which isn't installed" % _nice(other)
+			if mods[other]["broken"]:
+				return "it needs %s, which has a problem of its own" % mods[other]["name"]
+			if _version_cmp(str(mods[other]["version"]), oldest) < 0:
+				return "it needs %s %s or newer (yours is %s)" % [mods[other]["name"], oldest, mods[other]["version"]]
+	return ""
+
+
+## "dougs_menu_ui" as a name, for a mod that isn't there to give its own.
+func _nice(id: String) -> String:
+	return id.replace("_", " ").capitalize().replace("Dougs ", "Doug's ").replace(" Ui", " UI")
+
+
+func _switch_on_needs(id: String) -> Array:
+	var out := []
+	if missing_need(id) != "":
+		return out
+	for other in _needs(id):
+		if not mods[other]["enabled"]:
+			_set_flag(other, true)
+			out.append(other)
+			log_info("loader", "%s was switched on, because %s needs it." % [mods[other]["name"], mods[id]["name"]])
+		start_mod(other)
+	return out
 
 
 func start_mod(id: String) -> bool:
@@ -321,6 +415,14 @@ func start_mod(id: String) -> bool:
 	if is_instance_valid(m["node"]):
 		return true
 	if m["broken"]:
+		return false
+	var lacks := missing_need(id)
+	for other in _needs(id):
+		if lacks == "" and not is_instance_valid(mods[other]["node"]) and not start_mod(other):
+			lacks = "it needs %s, which couldn't start" % mods[other]["name"]
+	if lacks != "":
+		m["error"] = lacks
+		log_error(id, "Couldn't start: %s." % lacks)
 		return false
 	var sp: String = str(m["path"]).path_join(m["entry"])
 	if not FileAccess.file_exists(sp):
@@ -440,6 +542,84 @@ func _install_zip(zip_path: String) -> Dictionary:
 	return {"ok": true, "message": "Installed %s v%s. Switch it on below." % [m["name"], m["version"]]}
 
 
+# ---------------------------------------------------------------- main menu message
+
+## Mods that are on but couldn't start, and mods switched on for another, in a small box at
+## the top of the main menu until it's closed.
+func _show_notices() -> void:
+	var lines := PackedStringArray(notices)
+	for id in order:
+		var m: Dictionary = mods[id]
+		if m["enabled"] and m["error"] != "" and not is_instance_valid(m["node"]):
+			lines.append("%s isn't running: %s." % [m["name"], m["error"]])
+	var text := "\n".join(lines)
+	var here: bool = text != "" and text != _note_shut and _at_main_menu() and not (manager != null and manager.visible)
+	if not here:
+		if is_instance_valid(_note):
+			_note.visible = false
+		return
+	if not is_instance_valid(_note):
+		_note = _build_note()
+		add_child(_note)
+	var box: Control = _note.get_node("Box")
+	var l: Label = _note.get_node("Box/Row/Text")
+	if l.text != text:
+		l.text = text
+	if is_instance_valid(menu_button):
+		l.add_theme_font_override("font", menu_button.get_theme_font("font"))
+	# As wide as its longest line, up to a limit; longer lines wrap. Centred at the top.
+	var wide := 0.0
+	for line in text.split("\n"):
+		wide = maxf(wide, l.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x)
+	var room := box.get_viewport_rect().size.x
+	l.custom_minimum_size.x = minf(ceilf(wide) + 2.0, minf(760.0, room - 300.0))
+	box.reset_size()
+	box.position = Vector2(roundf((room - box.size.x) * 0.5), 14.0)
+	_note.visible = true
+
+
+func _at_main_menu() -> bool:
+	var n: Node = menu_container if is_instance_valid(menu_container) and menu_container.is_inside_tree() else null
+	while n and not (n is CanvasLayer):
+		n = n.get_parent()
+	return n != null and n.visible
+
+
+func _build_note() -> CanvasLayer:
+	var layer := CanvasLayer.new()
+	layer.name = "ModNotice"
+	layer.layer = 110
+	var box := PanelContainer.new()
+	box.name = "Box"
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.07, 0.065, 0.97)
+	sb.border_color = HIGHLIGHT_EDGE
+	sb.border_width_left = 3
+	sb.set_corner_radius_all(3)
+	sb.set_content_margin_all(12)
+	box.add_theme_stylebox_override("panel", sb)
+	layer.add_child(box)
+	var row := HBoxContainer.new()
+	row.name = "Row"
+	row.add_theme_constant_override("separation", 16)
+	box.add_child(row)
+	var l := Label.new()
+	l.name = "Text"
+	l.add_theme_font_size_override("font_size", 15)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(l)
+	for what in ["OPEN MODS", "CLOSE"]:
+		var press := func():
+			_note_shut = l.text
+			layer.visible = false
+			if what == "OPEN MODS" and manager:
+				manager.open()
+		var b: Button = manager.make_button(what, press) if manager else Button.new()
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(b)
+	return layer
+
+
 func _valid_id(id: String) -> bool:
 	return _id_re.search(id) != null
 
@@ -471,6 +651,21 @@ func active_menu_container() -> Control:
 func on_escape() -> void:
 	_pause_scan_left = 2.5
 	_pause_tick = 0.0
+
+
+## The Esc menu can also be opened with the MENU button on screen: look for it then too.
+func _watch_pause() -> void:
+	var scene := get_tree().current_scene
+	var pm = scene.get_node_or_null("PauseMenu") if scene else null
+	var open := false
+	if pm is CanvasLayer and pm.visible:
+		for c in pm.get_children():
+			if c is Control and not (c is BaseButton) and c.visible:   # the MENU button lives here too
+				open = true
+				break
+	if open and not _pause_was_open and not _pause_ok():
+		on_escape()
+	_pause_was_open = open
 
 
 func _make_mods_button(src: Button) -> Button:

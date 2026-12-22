@@ -1,0 +1,53 @@
+{
+    "format":  1,
+    "files":  [
+                  {
+                      "id":  "dougs_battle_ui",
+                      "name":  "Doug\u0027s Battle UI",
+                      "version":  "0.5.1",
+                      "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
+                      "sha256":  "983ea75e5cadfe50e8485e64b6e3d59801ed90c1cec3007cecf1725dc93fcf19",
+                      "notes":  "- **Army list opens and closes.** Click ARMY at the top left. Closed, it still warns you when units are in trouble.\n- **Small cards for a big army.** SMALLER fits more than three times as many units in the same space. Your choice is remembered.\n- **New build and train cards.** Tabs with names, cards in groups with a picture and a few words on what each is for, and a lock that says what to build first. Works in Skirmish, Defend and Frontlines.\n- **BUILD FIRST.** Shows the buildings that unlock the page you\u0027re on.\n- **Placing help.** When a building can\u0027t go where you point, the cursor says why and what to do.\n- **Rebels explained too.** Tunnels, traps, C4 and IEDs have their own group and words.\n- **TIPS and PING no longer overlap.** The PING button covered the title of the card next to it.\n- **Wave and front-line bars you can read.** The bar at the top of Defend and Frontlines has a solid background, so it no longer fades into snow.\n- **Fits every screen shape.** Panels stay at the edges on 4:3 and ultrawide screens, and at smaller UI sizes.\n- **One look everywhere.** The score, supply, map, radio, building menus, Sandbox panels and labels match the rest.\n- **A full redesign of the match panels.** Every order stays available, with its key shown and an explanation when you point at it.\n- **Health and ammo you can read** for every man, vehicle and mixed group.\n- **Choose one man and still get back to his squad.**\n- **Levels, teamwork, plays and buildings explained.**\n- First release."
+                  },
+                  {
+                      "id":  "dougs_bug_fixes",
+                      "name":  "Doug\u0027s Bug Fixes",
+                      "version":  "0.2.0",
+                      "file":  "Defilade Mod Loader/mods/dougs_bug_fixes.zip",
+                      "sha256":  "b44f73d3318908684cf40f51a90fa920a1059f316242402af9402ffe0d8b5e75",
+                      "notes":  "- **Defend no longer overwrites your Frontlines war.** The game saves both to the same file. Your war is now kept safe and put back after the match, even if the game closes partway through.\n- First release."
+                  },
+                  {
+                      "id":  "dougs_menu_ui",
+                      "name":  "Doug\u0027s Menu UI",
+                      "version":  "2.11.0",
+                      "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
+                      "sha256":  "33ab3b31589daee10954fa6c13afea0e9dd3ae4c1838c56deb5735f7e3908986",
+                      "notes":  "- **New Frontlines page.** Carry on or start a war, choose the battle, and set up the map in one place, with a picture of the map and what each setting changes.\n- **New multiplayer pages.** Quick match, hosting, the list of open games with search and filters, and the lobby, all in the same style and explained.\n- **Loading screens with pictures.** A scene from the battlefield fills the screen while you wait, matched to the season, with the name of the match, war or lesson.\n- **LEARN TO PLAY is a page of lessons** when Doug\u0027s Tutorials is on. Finished lessons get a gold medal, and NEXT marks the first one you haven\u0027t done.\n- **Pause menu works in Frontlines and Defend.** QUIT TO MAIN MENU and the rest did nothing when clicked.\n- **Fits every screen shape.** The pause menu and loading screen stay in place on 4:3 and ultrawide screens, and at smaller UI sizes.\n- **Loading bar shows the real progress.** Our moving slice could stay stuck under the game\u0027s bar, making 9% look like 30%.\n- **No more freeze when switching the mod off.** After opening many pages, the game could hang.\n- **Easier to read.** Setting names line up with their values, no cut-off words on the Defend and Rebels cards, and longer patch notes fit.\n- **Sandbox setup matches.** The page has the same lettering as the other menus.\n- **Clearer pictures.** The shading over the side panel\u0027s picture now fits it."
+                  },
+                  {
+                      "id":  "dougs_tutorials",
+                      "name":  "Doug\u0027s Tutorials",
+                      "version":  "0.4.0",
+                      "file":  "Defilade Mod Loader/mods/dougs_tutorials.zip",
+                      "sha256":  "1b07b0ef0f6c9f5efba3e9fead83016c3182a9f00f2545a79611ab19b7639b85",
+                      "notes":  "- **Eight short lessons in order**, each played on a real map: a card says what to do, marks where to click, and moves on when you\u0027ve done it.\n- **Four mode lessons:** Skirmish, Defend, Frontlines and Sandbox.\n- Lessons can be left, stepped back or skipped at any time, and finished ones get a gold medal.\n- **Works with or without Doug\u0027s Battle UI.** The cards mark the right spot either way.\n- **Needs Doug\u0027s Menu UI**, which has the page the lessons are on. It is switched on with this mod.\n- First release."
+                  },
+                  {
+                      "id":  "ui_inspector",
+                      "name":  "UI Inspector",
+                      "version":  "1.4.0",
+                      "file":  "Defilade Mod Loader/mods/ui_inspector.zip",
+                      "sha256":  "06080802ca874e360a7c2e790bd7319c6029132e7a4fe113ea97379804fb9890",
+                      "notes":  "- Tours can stay running and take more commands, use keys, the mouse wheel and dragging, and run a script of your own.\n- The recordings list no longer runs out of the MODS panel, and the automatic switch is easy to see.\n- Records the in-match panels, and up to 1,000 recordings a session."
+                  },
+                  {
+                      "id":  "loader",
+                      "name":  "Mod loader",
+                      "version":  "0.5.0",
+                      "file":  "updates/loader.zip",
+                      "sha256":  "3819021c89e0a80f8e681eec0d64ae6c5294a174657c07f54511a26739c3e51f",
+                      "notes":  "- **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; \"Update automatically\" switches that off or on.\n- **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.\n- **A page for each mod.** Click a mod in MODS to see what it does, point by point, and its own changelog.\n- **What\u0027s changed.** The same tab lists the changes in every mod.\n- **One folder to install.** All the mods come with the loader, each as its own zip.\n- **Mods switch on what they need.** If a mod can\u0027t work without another one, both go on together. If the other one is missing or too old, MODS and the main menu say so."
+                  }
+              ]
+}

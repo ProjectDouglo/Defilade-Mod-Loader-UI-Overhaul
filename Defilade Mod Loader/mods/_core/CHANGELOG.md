@@ -1,0 +1,13 @@
+# Mod loader
+
+## 0.5.0
+- **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; "Update automatically" switches that off or on.
+- **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.
+- **A page for each mod.** Click a mod in MODS to see what it does, point by point, and its own changelog.
+- **What's changed.** The same tab lists the changes in every mod.
+- **One folder to install.** All the mods come with the loader, each as its own zip.
+- **Mods switch on what they need.** If a mod can't work without another one, both go on together. If the other one is missing or too old, MODS and the main menu say so.
+## 0.4.1
+- **MODS is in the pause menu however you open it.** Before, it only appeared when you pressed Esc, not when you clicked MENU at the top of the screen.
+## 0.4.0
+- First release.
