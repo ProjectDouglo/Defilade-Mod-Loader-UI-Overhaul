@@ -3,6 +3,8 @@
 ## 22 December 2026
 
 - Doug's Menu UI 2.9.5 and UI Inspector 1.3.4. The mod loader is still 0.4.0.
+- The README now has a Legal section: this is an unofficial fan mod, not affiliated with
+  RBGames, and the repository holds none of the game's files.
 
 ### Doug's Menu UI
 

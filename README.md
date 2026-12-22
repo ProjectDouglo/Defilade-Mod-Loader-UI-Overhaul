@@ -68,3 +68,15 @@ What it changes:
 - A squared, easier-to-read font across the menus.
 
 Switching it off puts every menu back exactly as the game has it.
+
+## Legal
+
+This is an unofficial, fan-made mod. It is not affiliated with, endorsed by or supported by
+RBGames. Defilade, its name, logo, artwork, game files and all related material belong to
+RBGames and their respective owners.
+
+This repository contains none of the game's files. The mods run alongside a copy of the
+game you own and use only what the game already provides.
+
+The mod loader and Doug's Menu UI code and text in this repository are © 2026 Oliver Douglas
+(ProjectDouglo). All rights reserved.
