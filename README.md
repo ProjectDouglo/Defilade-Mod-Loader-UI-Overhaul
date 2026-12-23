@@ -1,9 +1,21 @@
-# Defilade - Mod Loader & UI Overhaul v8
+# Defilade - Mod Loader & UI Overhaul v9
 
 Five mods for Defilade and a **MODS** screen to switch them on and off, in one folder.
 
-Windows only. Made for Defilade Early Access v0.1.261. Nothing else needs installing first.
+Windows only. Nothing else needs installing first.
 What's new in each update: [CHANGELOG.md](CHANGELOG.md).
+
+## Game versions
+
+Originally made for **Defilade Early Access v0.1.261**.
+
+Works with:
+
+- v0.1.261
+
+Defilade is still being updated, and a new version of the game can break a mod until the mod is
+updated to match. New versions are added to this list once the mods have been tested on them.
+The game shows its version at the bottom left of the main menu.
 
 ## Install
 

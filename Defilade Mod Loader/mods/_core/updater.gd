@@ -24,6 +24,7 @@ var restart := false          # the loader itself was updated: takes effect at t
 var _asking: CanvasLayer      # the "restart now?" box, while it's up
 var _what := ""               # what was updated, for that box
 var _waiting := []            # downloaded, put in at the next start
+var _set := {}                # the release in the list: {"release": "v9", "files": {id: version}}
 var _list_note := ""          # how the list arrived, for the log
 var _said := "Not checked yet."
 var _bad := false
@@ -205,6 +206,7 @@ func check() -> void:
 		loader.log_error("updates", _said, "%s\nIt starts with: %s" % [r[2], r[1].slice(0, 120).get_string_from_utf8().replace("\n", " ")])
 		return
 	_remember()
+	_set = {"release": str(data.get("release", "")), "files": {}}
 	var known: Array = loader._cfg.get_value("updates", "known", [])
 	for f in data["files"]:
 		if not (f is Dictionary) or not f.has_all(["id", "version", "file", "sha256"]):
@@ -212,6 +214,7 @@ func check() -> void:
 		var id := str(f["id"])
 		if not loader._valid_id(id):
 			continue
+		_set["files"][id] = str(f["version"])
 		var had := ""
 		if id == LOADER:
 			had = loader.VERSION
@@ -221,6 +224,7 @@ func check() -> void:
 			found.append({"id": id, "name": str(f.get("name", id)), "version": str(f["version"]), "had": had, "fresh": had == "" and not known.has(id),
 				"file": str(f["file"]), "sha256": str(f["sha256"]).to_lower(), "notes": str(f.get("notes", ""))})
 	found = found.filter(func(u): return not _waiting.has(u["id"] + u["version"]))
+	_match_release()
 	var newer := found.filter(func(u): return u["had"] != "").size()
 	var fresh := found.filter(func(u): return u["fresh"]).size()
 	var say := PackedStringArray()
@@ -260,9 +264,26 @@ func fetch(u: Dictionary) -> bool:
 	restart = restart or later
 	if later:
 		_waiting.append(u["id"] + u["version"])
+	_match_release()
 	_busy(false, ("%s %s is ready. Restart the game to finish." if later else "%s is now %s.") % [u["name"], u["version"]])
 	loader.log_info("updates", _said)
 	return true
+
+
+## The set is on the list's release once every part that's here is at the version listed.
+func _match_release() -> void:
+	for id in _set.get("files", {}):
+		var want: String = _set["files"][id]
+		var have := ""
+		if id == LOADER:
+			have = loader.VERSION
+		elif loader.mods.has(id):
+			have = str(loader.mods[id]["version"])
+		else:
+			continue
+		if have != want and not _waiting.has(id + want):
+			return
+	loader.set_release(_set.get("release", ""))
 
 
 var _put_note := ""           # more about why putting it in place failed, for the log

@@ -1,13 +1,14 @@
 {
     "format":  1,
+    "release":  "v9",
     "files":  [
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.8.0",
+                      "version":  "0.9.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "8f8080a3cb41dd3853a5d205999e0bd107592c7eb17181da1ce7643d2af5eb36",
-                      "notes":  "- **New ticket panel.** Longer bars that run down smoothly, with a pale piece that shows what you just lost. Arrows drift along the side that is bleeding: more of them and faster when it is worse. Flags fill up as they are taken.\n- **The town strip says what it means.** Take the town square for more supply, who holds it, and how long is left while someone takes it. Click it to look there. The match clock has its own little box.\n- **Right countdown for the town square.** It takes 40 seconds in Conquest. The game\u0027s own strip said 60.\n- **One floor list instead of two.** Click a floor\u0027s number to look at it, and the blue SEND button to move men there. Click an empty building and the same list lets you look inside.\n- **Buildings open at the busiest floor** when you choose men inside. If two floors have the same number, you see the higher one. Pick a floor yourself and it stays on that.\n- **The top right arrow hides only the supply strip and the map.** The build menu has its own arrow and stays.\n- **Lorries and new men on the supply strip.** See how many lorries you have, how many you have room for, and how fast men arrive. Click LORRIES to look at a base that can take another.\n- **CHAT moved to the bottom right** in online games, level with the smoke and grenade bar. The box slides out beside it, and new messages are counted on the button.\n- **The connection line no longer covers the tickets** in online games."
+                      "sha256":  "74f7ddde6fb3d1aa60439beb44d07837336778ab78cbf5c4f8a90c7adfa2d500",
+                      "notes":  "- **Keys for the panels.** B opens and closes the build menu, M the supply strip and map, J the army list, and SHIFT+J switches the army list between cards, small cards and banners.\n- **I hides the whole battle screen,** for a clear look or a picture, and brings it back. Menus still open while it is hidden.\n- **Change any of them** on the game\u0027s own HOTKEYS page. The tooltips always show the key you chose.\n- **MARK A MOMENT moved from M to SHIFT+M,** to make room for the map.\n- **Fixed: a tooltip kept showing the old key** after you changed it on the HOTKEYS page.\n- **Fixed: a panel could be slow to redraw** after a click when many were open."
                   },
                   {
                       "id":  "dougs_bug_fixes",
@@ -20,10 +21,10 @@
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.12.2",
+                      "version":  "2.13.0",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "e21a9b9f4edbd6270aafa9728ad85473c2bd252fbb6ac8c5a07e6811eb0d327f",
-                      "notes":  "- **A new padlock on the locked modes.** Heavy worn steel, with chains to match."
+                      "sha256":  "32f45628e15e41d7bc1d67fae8236e10f9cd16fe14dbfe9a0a3f5ad1f0fe20c1",
+                      "notes":  "- **Your version on the main menu.** A clear label shows which release of the whole mod set you have, such as DOUG\u0027S MODS v9. Click it to open the GitHub page."
                   },
                   {
                       "id":  "dougs_tutorials",
@@ -44,10 +45,10 @@
                   {
                       "id":  "loader",
                       "name":  "Mod loader",
-                      "version":  "0.5.2",
+                      "version":  "0.5.3",
                       "file":  "updates/loader.zip",
-                      "sha256":  "80525c9a67a8fdaeeddfb9bad675330e0ad4146308ab7a110170a99e7972616b",
-                      "notes":  "- **Errors say much more in LOGS.** Under each one: where in the game it happened, how it got there, and for updates what was downloaded and why it was refused.\n- **One press to send your logs.** COPY LOGS in the LOGS tab is now gold and easy to spot. It copies everything with your game, mod and PC details, ready to paste in a message. Your Windows name is left out.\n- **An error that keeps coming back takes one line,** with how many times it happened."
+                      "sha256":  "1f02917272c3a6b52453a45278f6a66d11bc16b5ec66c41e4a4e25504e43a0ac",
+                      "notes":  "- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it."
                   }
               ]
 }

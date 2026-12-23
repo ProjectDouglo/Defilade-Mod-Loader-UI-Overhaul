@@ -1,5 +1,28 @@
 # Changelog
 
+## v9, 23 December 2026: keys for the battle panels, and your version on the main menu
+
+### Doug's Battle UI 0.9.0
+
+- **Keys for the panels.** B opens and closes the build menu, M the supply strip and map, J the army list, and SHIFT+J switches the army list between cards, small cards and banners.
+- **I hides the whole battle screen,** for a clear look or a picture, and brings it back. Menus still open while it is hidden.
+- **Change any of them** on the game's own HOTKEYS page. The tooltips always show the key you chose.
+- **MARK A MOMENT moved from M to SHIFT+M,** to make room for the map.
+- **Fixed: a tooltip kept showing the old key** after you changed it on the HOTKEYS page.
+- **Fixed: a panel could be slow to redraw** after a click when many were open.
+
+### Doug's Menu UI 2.13.0
+
+- **Your version on the main menu.** A clear label shows which release of the whole mod set you have, such as DOUG'S MODS v9. Click it to open the GitHub page.
+
+### Mod loader 0.5.3
+
+- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it.
+
+### README
+
+- **Which game versions the mods work with.** It says what they were originally made for, and lists every version they have been tested on.
+
 ## v8, 23 December 2026: better logs, and one press to send them
 
 ### Mod loader 0.5.2

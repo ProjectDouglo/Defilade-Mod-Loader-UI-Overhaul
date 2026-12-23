@@ -2,7 +2,7 @@ DEFILADE MOD LOADER
 ===================
 
 Five mods for Defilade and a MODS screen to switch them on and off.
-Windows only. Made for Defilade Early Access v0.1.261.
+Windows only. Originally made for Defilade Early Access v0.1.261.
 Nothing else needs installing first.
 
 

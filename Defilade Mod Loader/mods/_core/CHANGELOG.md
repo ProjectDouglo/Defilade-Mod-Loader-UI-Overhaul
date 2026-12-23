@@ -1,5 +1,7 @@
 # Mod loader
 
+## 0.5.3
+- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it.
 ## 0.5.2
 - **Errors say much more in LOGS.** Under each one: where in the game it happened, how it got there, and for updates what was downloaded and why it was refused.
 - **One press to send your logs.** COPY LOGS in the LOGS tab is now gold and easy to spot. It copies everything with your game, mod and PC details, ready to paste in a message. Your Windows name is left out.

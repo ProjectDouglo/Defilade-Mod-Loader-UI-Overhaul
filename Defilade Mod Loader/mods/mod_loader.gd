@@ -27,7 +27,7 @@ extends Node
 
 signal log_added
 
-const VERSION := "0.5.2"
+const VERSION := "0.5.3"
 const MENU_MARKERS := ["SINGLE PLAYER", "MULTIPLAYER", "OPTIONS", "QUIT"]
 # Words that identify the in-game Esc menu's buttons.
 const PAUSE_SETTINGS := ["OPTIONS", "SETTINGS"]
@@ -38,6 +38,7 @@ const MAX_LOG := 500
 const SAME_WITHIN := 8             # an error that keeps coming back is counted, not listed again
 
 var mods_dir := ""
+var release := ""                 # the whole set's release, such as "v9"
 var mods := {}                    # id -> info Dictionary (see read_manifest)
 var order: Array[String] = []     # ids sorted by name
 var menu_container: Control       # main menu list
@@ -78,6 +79,7 @@ func _ready() -> void:
 		_cfg.set_value("updates", "auto", true)
 		_cfg.save(_cfg_path)
 	_cfg.load(_cfg_path)
+	release = _release_in(FileAccess.get_file_as_string(mods_dir.path_join("_core/release.md")))
 	_start_capture()
 	log_info("loader", "Mod loader %s started. Mods folder: %s" % [VERSION, mods_dir])
 
@@ -289,6 +291,23 @@ func _where_now() -> String:
 
 
 ## The game's own version: from its settings, or as its main menu shows it.
+## "v9", or "" for anything that isn't a release number.
+func _release_in(s: String) -> String:
+	s = s.strip_edges()
+	return s if s.begins_with("v") and s.substr(1).is_valid_int() else ""
+
+
+## Everything here matches release s of the set.
+func set_release(s: String) -> void:
+	s = _release_in(s)
+	if s == "" or s == release:
+		return
+	release = s
+	var f := FileAccess.open(mods_dir.path_join("_core/release.md"), FileAccess.WRITE)
+	if f:
+		f.store_string(s + "\n")
+
+
 func _game_version() -> String:
 	var v := str(ProjectSettings.get_setting("application/config/version", ""))
 	if v != "":
@@ -307,6 +326,8 @@ func _game_version() -> String:
 ## What is needed to look into a problem: versions, PC and mods. Nothing that says who it is.
 func about() -> PackedStringArray:
 	var out := PackedStringArray()
+	if release != "":
+		out.append("Release %s of the whole set" % release)
 	out.append("Defilade %s, mod loader %s, Godot %s" % [_game_version(), VERSION, Engine.get_version_info()["string"]])
 	var size := DisplayServer.window_get_size()
 	out.append("%s %s, %s, %d GB memory, window %d x %d" % [OS.get_name(), OS.get_version(), RenderingServer.get_video_adapter_name(),
