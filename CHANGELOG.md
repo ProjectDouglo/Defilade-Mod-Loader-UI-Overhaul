@@ -1,5 +1,23 @@
 # Changelog
 
+## v6, 23 December 2026: new battle panels, one floor list and a steel padlock
+
+### Doug's Battle UI 0.8.0
+
+- **New ticket panel.** Longer bars that run down smoothly, with a pale piece that shows what you just lost. Arrows drift along the side that is bleeding: more of them and faster when it is worse. Flags fill up as they are taken.
+- **The town strip says what it means.** Take the town square for more supply, who holds it, and how long is left while someone takes it. Click it to look there. The match clock has its own little box.
+- **Right countdown for the town square.** It takes 40 seconds in Conquest. The game's own strip said 60.
+- **One floor list instead of two.** Click a floor's number to look at it, and the blue SEND button to move men there. Click an empty building and the same list lets you look inside.
+- **Buildings open at the busiest floor** when you choose men inside. If two floors have the same number, you see the higher one. Pick a floor yourself and it stays on that.
+- **The top right arrow hides only the supply strip and the map.** The build menu has its own arrow and stays.
+- **Lorries and new men on the supply strip.** See how many lorries you have, how many you have room for, and how fast men arrive. Click LORRIES to look at a base that can take another.
+- **CHAT moved to the bottom right** in online games, level with the smoke and grenade bar. The box slides out beside it, and new messages are counted on the button.
+- **The connection line no longer covers the tickets** in online games.
+
+### Doug's Menu UI 2.12.2
+
+- **A new padlock on the locked modes.** Heavy worn steel, with chains to match.
+
 ## v5, 23 December 2026: menu arrows, floors and hiding the build menu
 
 ### Doug's Menu UI 2.12.1

@@ -4,10 +4,10 @@
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.7.0",
+                      "version":  "0.8.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "d55ce933bd6e48189f1e2f36f714e939ef5bfca3b0b2dd1c23418a1b631db01f",
-                      "notes":  "- **Hide the build menu.** The arrow beside it puts it away and brings it back. The map and your supply stay, and the game remembers your choice.\n- **Move men between floors.** Choose men inside a building and a list of its floors stands beside it. It shows how many men are on each one, and a click moves them. Choose half a squad to split it over two floors.\n- **STOP stays put.** It is always at the far right of the squad panel. MAKE SQUAD, BREAK UP and WHOLE SQUAD sit to its left.\n- **Even gaps between letters** in small words, like SUPPLY."
+                      "sha256":  "8f8080a3cb41dd3853a5d205999e0bd107592c7eb17181da1ce7643d2af5eb36",
+                      "notes":  "- **New ticket panel.** Longer bars that run down smoothly, with a pale piece that shows what you just lost. Arrows drift along the side that is bleeding: more of them and faster when it is worse. Flags fill up as they are taken.\n- **The town strip says what it means.** Take the town square for more supply, who holds it, and how long is left while someone takes it. Click it to look there. The match clock has its own little box.\n- **Right countdown for the town square.** It takes 40 seconds in Conquest. The game\u0027s own strip said 60.\n- **One floor list instead of two.** Click a floor\u0027s number to look at it, and the blue SEND button to move men there. Click an empty building and the same list lets you look inside.\n- **Buildings open at the busiest floor** when you choose men inside. If two floors have the same number, you see the higher one. Pick a floor yourself and it stays on that.\n- **The top right arrow hides only the supply strip and the map.** The build menu has its own arrow and stays.\n- **Lorries and new men on the supply strip.** See how many lorries you have, how many you have room for, and how fast men arrive. Click LORRIES to look at a base that can take another.\n- **CHAT moved to the bottom right** in online games, level with the smoke and grenade bar. The box slides out beside it, and new messages are counted on the button.\n- **The connection line no longer covers the tickets** in online games."
                   },
                   {
                       "id":  "dougs_bug_fixes",
@@ -20,10 +20,10 @@
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.12.1",
+                      "version":  "2.12.2",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "2c39e941543337994ea7f52efc0a70f8793de4cf04e29391ead0c5af29566ad8",
-                      "notes":  "- **The ‹ arrows work everywhere.** In the map generator most of them picked the wrong value, and with 2v2 or more they did the same on the seats.\n- **No arrows where there\u0027s nothing to change**, such as your own seat, or the ground on an autumn map.\n- **Defend\u0027s Tactics and Mixes open properly.** Before, the page went blank.\n- **Text no longer runs off the edge** of the info panel after a long name.\n- **Even gaps between letters** in small words."
+                      "sha256":  "e21a9b9f4edbd6270aafa9728ad85473c2bd252fbb6ac8c5a07e6811eb0d327f",
+                      "notes":  "- **A new padlock on the locked modes.** Heavy worn steel, with chains to match."
                   },
                   {
                       "id":  "dougs_tutorials",
