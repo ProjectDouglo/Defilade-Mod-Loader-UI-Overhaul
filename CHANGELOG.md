@@ -1,13 +1,43 @@
 # Changelog
 
-## Doug's Battle UI
+## v5, 23 December 2026: menu arrows, floors and hiding the build menu
 
-### 0.7.0
+### Doug's Menu UI 2.12.1
+
+- **The ‹ arrows work everywhere.** In the map generator most of them picked the wrong value, and with 2v2 or more they did the same on the seats.
+- **No arrows where there's nothing to change**, such as your own seat, or the ground on an autumn map.
+- **Defend's Tactics and Mixes open properly.** Before, the page went blank.
+- **Text no longer runs off the edge** of the info panel after a long name.
+- **Even gaps between letters** in small words.
+
+### Doug's Battle UI 0.7.0
+
 - **Hide the build menu.** The arrow beside it puts it away and brings it back. The map and your supply stay, and the game remembers your choice.
 - **Move men between floors.** Choose men inside a building and a list of its floors stands beside it. It shows how many men are on each one, and a click moves them. Choose half a squad to split it over two floors.
 - **STOP stays put.** It is always at the far right of the squad panel. MAKE SQUAD, BREAK UP and WHOLE SQUAD sit to its left.
 - **Even gaps between letters** in small words, like SUPPLY.
-### 0.6.0
+
+### Doug's Tutorials 0.4.1
+
+- **Lessons work with the build menu hidden.** They point at the arrow that brings it back.
+- **Even gaps between letters** in small words.
+
+### Mod loader 0.5.1
+
+- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER.
+
+## v4, 23 December 2026: new loading pictures, troop seats and fixes
+
+### Doug's Menu UI 2.12.0
+
+- **Loading pictures made for each map.** Soviet City, Eastern Front Village, Desert, Desert River and Realistic Autumn each have their own set, a different one each time. Generated maps show one that matches their season.
+- **New scenes.** A helicopter landing troops, tank battles, night fighting, trenches, river crossings and more.
+- **Sandbox has a proper loading screen,** with the two sides named and a picture that suits the map.
+- **Long unit names in Sandbox setup are no longer cut off.**
+- **Patch notes no longer slow the menu down.**
+
+### Doug's Battle UI 0.6.0
+
 - **Troops that fit in each vehicle.** A seat and a number on the build cards show how many passengers a vehicle carries, not counting its own crew. Point at the card to see how many go inside and how many on the roof.
 - **Clearer locks.** A locked card names the one thing it needs next. The BUILD FIRST strip is gone.
 - **Third army list size.** BANNERS shows only each unit's picture, health and ammo.
@@ -24,7 +54,38 @@
 - **Long names in the Sandbox placing panel are no longer cut off.**
 - **Runs faster.** The small stutters it caused in a match are gone.
 
-### 0.5.1
+### Doug's Bug Fixes 0.3.0
+
+- **Supply lorry timers stop when you pause.** The lorry itself always waited, but the countdown over the base and in its panel kept running, so it showed the wrong time.
+
+## v3, 22 December 2026: battle UI, tutorials, multiplayer and automatic updates
+
+### Mod loader 0.5.0
+
+- **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; "Update automatically" switches that off or on.
+- **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.
+- **A page for each mod.** Click a mod in MODS to see what it does, point by point, and its own changelog.
+- **What's changed.** The same tab lists the changes in every mod.
+- **One folder to install.** All the mods come with the loader, each as its own zip.
+- **Mods switch on what they need.** If a mod can't work without another one, both go on together. If the other one is missing or too old, MODS and the main menu say so.
+- **MODS is in the pause menu however you open it.** Before, it only appeared when you pressed Esc, not when you clicked MENU at the top of the screen.
+
+### Doug's Menu UI 2.11.0
+
+- **New Frontlines page.** Carry on or start a war, choose the battle, and set up the map in one place, with a picture of the map and what each setting changes.
+- **New multiplayer pages.** Quick match, hosting, the list of open games with search and filters, and the lobby, all in the same style and explained.
+- **Loading screens with pictures.** A scene from the battlefield fills the screen while you wait, matched to the season, with the name of the match, war or lesson.
+- **LEARN TO PLAY is a page of lessons** when Doug's Tutorials is on. Finished lessons get a gold medal, and NEXT marks the first one you haven't done.
+- **Pause menu works in Frontlines and Defend.** QUIT TO MAIN MENU and the rest did nothing when clicked.
+- **Fits every screen shape.** The pause menu and loading screen stay in place on 4:3 and ultrawide screens, and at smaller UI sizes.
+- **Loading bar shows the real progress.** Our moving slice could stay stuck under the game's bar, making 9% look like 30%.
+- **No more freeze when switching the mod off.** After opening many pages, the game could hang.
+- **Easier to read.** Setting names line up with their values, no cut-off words on the Defend and Rebels cards, and longer patch notes fit.
+- **Sandbox setup matches.** The page has the same lettering as the other menus.
+- **Clearer pictures.** The shading over the side panel's picture now fits it.
+
+### Doug's Battle UI 0.5.1 (new mod)
+
 - **Army list opens and closes.** Click ARMY at the top left. Closed, it still warns you when units are in trouble.
 - **Small cards for a big army.** SMALLER fits more than three times as many units in the same space. Your choice is remembered.
 - **New build and train cards.** Tabs with names, cards in groups with a picture and a few words on what each is for, and a lock that says what to build first. Works in Skirmish, Defend and Frontlines.
@@ -41,55 +102,8 @@
 - **Levels, teamwork, plays and buildings explained.**
 - First release.
 
-## Doug's Bug Fixes
+### Doug's Tutorials 0.4.0 (new mod)
 
-### 0.3.0
-- **Supply lorry timers stop when you pause.** The lorry itself always waited, but the countdown over the base and in its panel kept running, so it showed the wrong time.
-
-### 0.2.0
-- **Defend no longer overwrites your Frontlines war.** The game saves both to the same file. Your war is now kept safe and put back after the match, even if the game closes partway through.
-- First release.
-
-## Doug's Menu UI
-
-### 2.12.1
-- **The ‹ arrows work everywhere.** In the map generator most of them picked the wrong value, and with 2v2 or more they did the same on the seats.
-- **No arrows where there's nothing to change**, such as your own seat, or the ground on an autumn map.
-- **Defend's Tactics and Mixes open properly.** Before, the page went blank.
-- **Text no longer runs off the edge** of the info panel after a long name.
-- **Even gaps between letters** in small words.
-### 2.12.0
-- **Loading pictures made for each map.** Soviet City, Eastern Front Village, Desert, Desert River and Realistic Autumn each have their own set, a different one each time. Generated maps show one that matches their season.
-- **New scenes.** A helicopter landing troops, tank battles, night fighting, trenches, river crossings and more.
-- **Sandbox has a proper loading screen,** with the two sides named and a picture that suits the map.
-- **Long unit names in Sandbox setup are no longer cut off.**
-- **Patch notes no longer slow the menu down.**
-
-### 2.11.0
-- **New Frontlines page.** Carry on or start a war, choose the battle, and set up the map in one place, with a picture of the map and what each setting changes.
-- **New multiplayer pages.** Quick match, hosting, the list of open games with search and filters, and the lobby, all in the same style and explained.
-- **Loading screens with pictures.** A scene from the battlefield fills the screen while you wait, matched to the season, with the name of the match, war or lesson.
-- **LEARN TO PLAY is a page of lessons** when Doug's Tutorials is on. Finished lessons get a gold medal, and NEXT marks the first one you haven't done.
-- **Pause menu works in Frontlines and Defend.** QUIT TO MAIN MENU and the rest did nothing when clicked.
-- **Fits every screen shape.** The pause menu and loading screen stay in place on 4:3 and ultrawide screens, and at smaller UI sizes.
-- **Loading bar shows the real progress.** Our moving slice could stay stuck under the game's bar, making 9% look like 30%.
-- **No more freeze when switching the mod off.** After opening many pages, the game could hang.
-- **Easier to read.** Setting names line up with their values, no cut-off words on the Defend and Rebels cards, and longer patch notes fit.
-- **Sandbox setup matches.** The page has the same lettering as the other menus.
-- **Clearer pictures.** The shading over the side panel's picture now fits it.
-### 2.9.5
-- **Side cards show the right people** in 1v1, 2v2, 3v3 and bigger matches.
-- **Seats rows say which side they're on.**
-- **Loading bar no longer looks stuck** when a mode shows its own percentage.
-### 2.8.7
-- First release.
-
-## Doug's Tutorials
-
-### 0.4.1
-- **Lessons work with the build menu hidden.** They point at the arrow that brings it back.
-- **Even gaps between letters** in small words.
-### 0.4.0
 - **Eight short lessons in order**, each played on a real map: a card says what to do, marks where to click, and moves on when you've done it.
 - **Four mode lessons:** Skirmish, Defend, Frontlines and Sandbox.
 - Lessons can be left, stepped back or skipped at any time, and finished ones get a gold medal.
@@ -97,27 +111,47 @@
 - **Needs Doug's Menu UI**, which has the page the lessons are on. It is switched on with this mod.
 - First release.
 
-## UI Inspector
+### Doug's Bug Fixes 0.2.0 (new mod)
 
-### 1.4.0
+- **Defend no longer overwrites your Frontlines war.** The game saves both to the same file. Your war is now kept safe and put back after the match, even if the game closes partway through.
+- First release.
+
+### UI Inspector 1.4.0
+
 - Tours can stay running and take more commands, use keys, the mouse wheel and dragging, and run a script of your own.
 - The recordings list no longer runs out of the MODS panel, and the automatic switch is easy to see.
 - Records the in-match panels, and up to 1,000 recordings a session.
-### 1.3.4
-- First release.
 
-## Mod loader
+## v2, 22 December 2026: first update
 
-### 0.5.1
-- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER.
-### 0.5.0
-- **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; "Update automatically" switches that off or on.
-- **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.
-- **A page for each mod.** Click a mod in MODS to see what it does, point by point, and its own changelog.
-- **What's changed.** The same tab lists the changes in every mod.
-- **One folder to install.** All the mods come with the loader, each as its own zip.
-- **Mods switch on what they need.** If a mod can't work without another one, both go on together. If the other one is missing or too old, MODS and the main menu say so.
-### 0.4.1
-- **MODS is in the pause menu however you open it.** Before, it only appeared when you pressed Esc, not when you clicked MENU at the top of the screen.
-### 0.4.0
-- First release.
+- Doug's Menu UI 2.9.5 and UI Inspector 1.3.4. The mod loader is still 0.4.0.
+- The README now has a Legal section: this is an unofficial fan mod, not affiliated with
+  RBGames, and the repository holds none of the game's files.
+
+### Doug's Menu UI
+
+- **Side cards show the right people.** Each side card on SET UP YOUR MATCH (and the match
+  summary) now follows your current side and enemy straight away, in 1v1, 2v2, 3v3 and
+  bigger matches, and empty seats aren't counted as bots. Before, a card could keep showing
+  YOU on a side you'd left, and in 2v2 or bigger the cards showed nobody at all.
+- **Seats rows say which side they're on.** In 2v2 and bigger, each row reads e.g.
+  "BLUFOR · SEAT 1" instead of a bare "Seat 1", and its help names the right side.
+- **Loading bar no longer looks stuck.** When a mode shows its own percentage while it
+  loads ("laying out the map 8%"), the moving gold slice now gets out of the way, however
+  long the load takes. Before, it stayed up next to the game's bar and froze mid-swipe,
+  because the game pauses everything else while it builds the mission.
+
+### UI Inspector
+
+- **Records the in-match interface.** Recordings now include the panels the game hangs
+  under the battlefield (unit panel, orders bar, build tray, tips and more), which were
+  skipped before, and scripts.txt lists what each game function and signal takes.
+- **Records more per session.** Up to 1,000 recordings before it stops (was 200).
+- **Live tours.** A tour can end with `live` to keep the game running and take more
+  commands from mods/_dev/live.txt, and tours can now hold keys (camera), use the mouse
+  wheel (zoom), right-click, drag, shift a panel's layer (`offset:`), list a script's
+  constants (`consts:`) and send a node's signal (`emit:`).
+
+## v1, 21 December 2026: first release
+
+- Mod loader 0.4.0 and Doug's Menu UI 2.8.7.
