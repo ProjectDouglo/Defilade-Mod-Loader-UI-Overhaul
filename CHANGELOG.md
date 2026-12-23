@@ -1,5 +1,37 @@
 # Changelog
 
+## 23 December 2026: new loading pictures, troop seats and fixes
+
+### Doug's Menu UI 2.12.0
+
+- **Loading pictures made for each map.** Soviet City, Eastern Front Village, Desert, Desert River and Realistic Autumn each have their own set, a different one each time. Generated maps show one that matches their season.
+- **New scenes.** A helicopter landing troops, tank battles, night fighting, trenches, river crossings and more.
+- **Sandbox has a proper loading screen,** with the two sides named and a picture that suits the map.
+- **Long unit names in Sandbox setup are no longer cut off.**
+- **Patch notes no longer slow the menu down.**
+
+### Doug's Battle UI 0.6.0
+
+- **Troops that fit in each vehicle.** A seat and a number on the build cards show how many passengers a vehicle carries, not counting its own crew. Point at the card to see how many go inside and how many on the roof.
+- **Clearer locks.** A locked card names the one thing it needs next. The BUILD FIRST strip is gone.
+- **Third army list size.** BANNERS shows only each unit's picture, health and ammo.
+- **Pick a floor in a building** from a clear list.
+- **Garrison and fortify menu** matches the other panels.
+- **Outpost panel tidied.** Same information, in groups, with an explanation for every button.
+- **BACK TO SQUAD is a proper button** when you pick one man.
+- **Bigger vehicles on the cards,** and pictures that are no longer too bright.
+- **More room round the words** in every panel.
+- **Drivers are named for their own vehicle.** Every driver was called a tank driver.
+- **ALL STATS fits on the screen** for helicopters and other units with a lot to show.
+- **Rank shows on single soldiers.** Squads don't have one in the game.
+- **Unit names match everywhere,** and doubled orders and lines are gone.
+- **Long names in the Sandbox placing panel are no longer cut off.**
+- **Runs faster.** The small stutters it caused in a match are gone.
+
+### Doug's Bug Fixes 0.3.0
+
+- **Supply lorry timers stop when you pause.** The lorry itself always waited, but the countdown over the base and in its panel kept running, so it showed the wrong time.
+
 ## 22 December 2026: battle UI, tutorials, multiplayer and automatic updates
 
 ### Mod loader 0.5.0

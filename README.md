@@ -27,7 +27,7 @@ Each one works on its own, apart from Doug's Tutorials, which needs Doug's Menu 
 - **Doug's Menu UI**: Redesigns the main menu, every setup page, multiplayer, the loading screens and the pause menu, with every mode and setting explained.
 - **Doug's Battle UI**: Redesigns the panels in a match: squads, vehicles, buildings, orders, the army list, and the build and train cards. Every order stays available, with its key shown and an explanation when you point at it.
 - **Doug's Tutorials**: Eight short lessons and four mode lessons, played on a real map, with a gold medal for each one you finish. Needs Doug's Menu UI, which is switched on with it.
-- **Doug's Bug Fixes**: Fixes bugs in the game. So far one: Defend no longer overwrites your Frontlines war.
+- **Doug's Bug Fixes**: Fixes bugs in the game. So far: Defend no longer overwrites your Frontlines war, and supply lorry timers stop when you pause.
 - **UI Inspector**: For people making mods: records how the game's screens are built. It has its own tab, INSPECTOR.
 
 Switching a mod off puts the game's own screens back.

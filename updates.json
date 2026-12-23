@@ -4,26 +4,26 @@
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.5.1",
+                      "version":  "0.6.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "983ea75e5cadfe50e8485e64b6e3d59801ed90c1cec3007cecf1725dc93fcf19",
-                      "notes":  "- **Army list opens and closes.** Click ARMY at the top left. Closed, it still warns you when units are in trouble.\n- **Small cards for a big army.** SMALLER fits more than three times as many units in the same space. Your choice is remembered.\n- **New build and train cards.** Tabs with names, cards in groups with a picture and a few words on what each is for, and a lock that says what to build first. Works in Skirmish, Defend and Frontlines.\n- **BUILD FIRST.** Shows the buildings that unlock the page you\u0027re on.\n- **Placing help.** When a building can\u0027t go where you point, the cursor says why and what to do.\n- **Rebels explained too.** Tunnels, traps, C4 and IEDs have their own group and words.\n- **TIPS and PING no longer overlap.** The PING button covered the title of the card next to it.\n- **Wave and front-line bars you can read.** The bar at the top of Defend and Frontlines has a solid background, so it no longer fades into snow.\n- **Fits every screen shape.** Panels stay at the edges on 4:3 and ultrawide screens, and at smaller UI sizes.\n- **One look everywhere.** The score, supply, map, radio, building menus, Sandbox panels and labels match the rest.\n- **A full redesign of the match panels.** Every order stays available, with its key shown and an explanation when you point at it.\n- **Health and ammo you can read** for every man, vehicle and mixed group.\n- **Choose one man and still get back to his squad.**\n- **Levels, teamwork, plays and buildings explained.**\n- First release."
+                      "sha256":  "955fd58c790d020151edfeb6422122865523e0d3a977ebabe376e753807f3cc0",
+                      "notes":  "- **Troops that fit in each vehicle.** A seat and a number on the build cards show how many passengers a vehicle carries, not counting its own crew. Point at the card to see how many go inside and how many on the roof.\n- **Clearer locks.** A locked card names the one thing it needs next. The BUILD FIRST strip is gone.\n- **Third army list size.** BANNERS shows only each unit\u0027s picture, health and ammo.\n- **Pick a floor in a building** from a clear list.\n- **Garrison and fortify menu** matches the other panels.\n- **Outpost panel tidied.** Same information, in groups, with an explanation for every button.\n- **BACK TO SQUAD is a proper button** when you pick one man.\n- **Bigger vehicles on the cards,** and pictures that are no longer too bright.\n- **More room round the words** in every panel.\n- **Drivers are named for their own vehicle.** Every driver was called a tank driver.\n- **ALL STATS fits on the screen** for helicopters and other units with a lot to show.\n- **Rank shows on single soldiers.** Squads don\u0027t have one in the game.\n- **Unit names match everywhere,** and doubled orders and lines are gone.\n- **Long names in the Sandbox placing panel are no longer cut off.**\n- **Runs faster.** The small stutters it caused in a match are gone."
                   },
                   {
                       "id":  "dougs_bug_fixes",
                       "name":  "Doug\u0027s Bug Fixes",
-                      "version":  "0.2.0",
+                      "version":  "0.3.0",
                       "file":  "Defilade Mod Loader/mods/dougs_bug_fixes.zip",
-                      "sha256":  "b44f73d3318908684cf40f51a90fa920a1059f316242402af9402ffe0d8b5e75",
-                      "notes":  "- **Defend no longer overwrites your Frontlines war.** The game saves both to the same file. Your war is now kept safe and put back after the match, even if the game closes partway through.\n- First release."
+                      "sha256":  "df53e6b07b3d27a559a15d3c2f9751a01661e9c50386e6c7bcd174dc7749d077",
+                      "notes":  "- **Supply lorry timers stop when you pause.** The lorry itself always waited, but the countdown over the base and in its panel kept running, so it showed the wrong time."
                   },
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.11.0",
+                      "version":  "2.12.0",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "33ab3b31589daee10954fa6c13afea0e9dd3ae4c1838c56deb5735f7e3908986",
-                      "notes":  "- **New Frontlines page.** Carry on or start a war, choose the battle, and set up the map in one place, with a picture of the map and what each setting changes.\n- **New multiplayer pages.** Quick match, hosting, the list of open games with search and filters, and the lobby, all in the same style and explained.\n- **Loading screens with pictures.** A scene from the battlefield fills the screen while you wait, matched to the season, with the name of the match, war or lesson.\n- **LEARN TO PLAY is a page of lessons** when Doug\u0027s Tutorials is on. Finished lessons get a gold medal, and NEXT marks the first one you haven\u0027t done.\n- **Pause menu works in Frontlines and Defend.** QUIT TO MAIN MENU and the rest did nothing when clicked.\n- **Fits every screen shape.** The pause menu and loading screen stay in place on 4:3 and ultrawide screens, and at smaller UI sizes.\n- **Loading bar shows the real progress.** Our moving slice could stay stuck under the game\u0027s bar, making 9% look like 30%.\n- **No more freeze when switching the mod off.** After opening many pages, the game could hang.\n- **Easier to read.** Setting names line up with their values, no cut-off words on the Defend and Rebels cards, and longer patch notes fit.\n- **Sandbox setup matches.** The page has the same lettering as the other menus.\n- **Clearer pictures.** The shading over the side panel\u0027s picture now fits it."
+                      "sha256":  "82f37bdb8ae19b1df7ae64e383adabc79d2ca676ed6e3050f369a39d9b888696",
+                      "notes":  "- **Loading pictures made for each map.** Soviet City, Eastern Front Village, Desert, Desert River and Realistic Autumn each have their own set, a different one each time. Generated maps show one that matches their season.\n- **New scenes.** A helicopter landing troops, tank battles, night fighting, trenches, river crossings and more.\n- **Sandbox has a proper loading screen,** with the two sides named and a picture that suits the map.\n- **Long unit names in Sandbox setup are no longer cut off.**\n- **Patch notes no longer slow the menu down.**"
                   },
                   {
                       "id":  "dougs_tutorials",
