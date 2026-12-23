@@ -1,5 +1,31 @@
 # Changelog
 
+## v11, 23 December 2026: drone pilots restock, steadier outposts, and simpler camera keys
+
+### Doug's Battle UI 0.11.0
+
+- **Q and E snap, SHIFT+Q and SHIFT+E turn slowly.** They have swapped places, because grass on hills creeps while the view turns slowly.
+- **Fixed: SHIFT+S moves the camera fast,** like SHIFT with W, A and D.
+- **Saving up shows.** Build cards, and the BUY rows of a base or outpost, fill up as supply comes in, so you can see how close you are.
+- **A base always says what you are short of,** such as HAVE 72 OF 308, even if you could never afford it yet in this match.
+- **Fixed: the outpost panel jittered** when you moved the view, worst when zoomed in. It now stands still beside the build menu.
+- **Fixed: town letters ran off the top right corner** in matches with many sides. Your lorries show there, as in every other Skirmish.
+- **Fixed: GARRISON and FORTIFY could open under the squad panel.**
+
+### Doug's Menu UI 2.13.1
+
+- **Fixed: DONE on WHO PLAYS IN THIS MATCH.** A quick second click opened the page again, so it looked as if DONE did nothing.
+- **Fixed: the medal on A REAL BATTLE** showed for people who never played it. It is earned by reaching the battle's last step.
+
+### Doug's Bug Fixes 0.4.0
+
+- **A drone pilot bought at an outpost gets more drones.** After the first four they stood too far from the crates and never went back for more. Now a pilot who runs out takes a new set from the outpost's own crates: it takes 8 seconds and costs one crate. Online, the host needs this mod for it to work.
+
+### Doug's Tutorials 0.4.3
+
+- **The game's own guided battle earns its medal at its last step.** Before, it could show without being played.
+- **The camera lesson knows the swapped Q and E.**
+
 ## v10, 23 December 2026: an AIR tab, outpost rings, new Frontlines and Defend bars, and camera keys
 
 ### Doug's Battle UI 0.10.0

@@ -1,38 +1,38 @@
 {
     "format":  1,
-    "release":  "v10",
+    "release":  "v11",
     "files":  [
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.10.0",
+                      "version":  "0.11.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "896ad57421a593d8267aab1c119c22feca4f8a2261e6faf47e8e6fff9588c193",
-                      "notes":  "- **AIR tab.** Helicopters and air strikes have their own tab in the build menu. ARMOUR keeps trucks, vehicles that carry men, tanks and big guns. Helicopters are listed again, and each says when it still needs a helipad and how far that is built.\n- **Outpost rings.** Click an outpost with an observer: blue shows how far he sees, red how far its mortar can hit, and dashed red what is too near for it. The eye beside OBSERVER hides the panel so only the rings show.\n- **New top bar in Frontlines.** Morale has the same bar as tickets in a Skirmish: who holds each town, how fast you are losing and why, the time, and the pay.\n- **New top bar in Defend.** The same style again: how whole your HQ is, how much of the wave is left and where the next one comes, the wave number, the countdown, START NOW, and how strong the enemy has grown.\n- **Your men\u0027s seats on Frontlines cards.** The number by the chair is how many of your men a vehicle carries.\n- **Camera keys.** Q and E turn the camera slowly, SHIFT+Q and SHIFT+E snap it to the nearest normal angle. SHIFT with WASD moves it fast. Hold SHIFT and the mouse wheel and drag to tilt it, and click the wheel to go back. MAKE A SQUAD moved to CTRL+S to make room.\n- **Buildings follow your men.** The floor you see is the one your chosen men are on, and the floor list marks where they were sent.\n- **Houses with one floor** have the same panel as tall buildings.\n- **Bases say what you are short of.** A forward base shows how much supply it needs and how much you have, live. NEXT LOAD says when supply next arrives.\n- **The man you click is lit up** in his squad\u0027s card.\n- **Point at the sign over a soldier** to see what it means.\n- **Clearer words for unfinished buildings.** A card says how far the building is built and that it needs men, not just BUILDING 0%.\n- **Fixed: the build menu\u0027s panel was too tall** and blocked clicks under its last card.\n- **Fixed: a floor order\u0027s arrow was drawn over ROOF.**\n- **Fixed: the arrow that hides the build menu** sits level and has a small gap."
+                      "sha256":  "dbd174f8e60273653f86d4aee04a25c9e9b5efdd68a948d4c1fe38363837bea1",
+                      "notes":  "- **Q and E snap, SHIFT+Q and SHIFT+E turn slowly.** They have swapped places, because grass on hills creeps while the view turns slowly.\n- **Fixed: SHIFT+S moves the camera fast,** like SHIFT with W, A and D.\n- **Saving up shows.** Build cards, and the BUY rows of a base or outpost, fill up as supply comes in, so you can see how close you are.\n- **A base always says what you are short of,** such as HAVE 72 OF 308, even if you could never afford it yet in this match.\n- **Fixed: the outpost panel jittered** when you moved the view, worst when zoomed in. It now stands still beside the build menu.\n- **Fixed: town letters ran off the top right corner** in matches with many sides. Your lorries show there, as in every other Skirmish.\n- **Fixed: GARRISON and FORTIFY could open under the squad panel.**"
                   },
                   {
                       "id":  "dougs_bug_fixes",
                       "name":  "Doug\u0027s Bug Fixes",
-                      "version":  "0.3.0",
+                      "version":  "0.4.0",
                       "file":  "Defilade Mod Loader/mods/dougs_bug_fixes.zip",
-                      "sha256":  "df53e6b07b3d27a559a15d3c2f9751a01661e9c50386e6c7bcd174dc7749d077",
-                      "notes":  "- **Supply lorry timers stop when you pause.** The lorry itself always waited, but the countdown over the base and in its panel kept running, so it showed the wrong time."
+                      "sha256":  "cbe0769694e2451ab04f29d3812cee3a708dea34d4138e614fcd1b54053951a4",
+                      "notes":  "- **A drone pilot bought at an outpost gets more drones.** After the first four they stood too far from the crates and never went back for more. Now a pilot who runs out takes a new set from the outpost\u0027s own crates: it takes 8 seconds and costs one crate. Online, the host needs this mod for it to work."
                   },
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.13.0",
+                      "version":  "2.13.1",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "32f45628e15e41d7bc1d67fae8236e10f9cd16fe14dbfe9a0a3f5ad1f0fe20c1",
-                      "notes":  "- **Your version on the main menu.** A clear label shows which release of the whole mod set you have, such as DOUG\u0027S MODS v9. Click it to open the GitHub page."
+                      "sha256":  "e9c51944fe406c4c66d951b788843b6ae9f8ed07afc4c60bd5a38cfa067b4a63",
+                      "notes":  "- **Fixed: DONE on WHO PLAYS IN THIS MATCH.** A quick second click opened the page again, so it looked as if DONE did nothing.\n- **Fixed: the medal on A REAL BATTLE** showed for people who never played it. It is earned by reaching the battle\u0027s last step."
                   },
                   {
                       "id":  "dougs_tutorials",
                       "name":  "Doug\u0027s Tutorials",
-                      "version":  "0.4.2",
+                      "version":  "0.4.3",
                       "file":  "Defilade Mod Loader/mods/dougs_tutorials.zip",
-                      "sha256":  "53897132f3046666467b5e1983c1cfdbc4f5fbe8b6cb616a57f5b13d7c422d3a",
-                      "notes":  "- **Lessons know the AIR tab** and the new camera keys."
+                      "sha256":  "8531295ca83e13efd63682258c76f0caef5e49560a93aea0267788bc8e8d1bea",
+                      "notes":  "- **The game\u0027s own guided battle earns its medal at its last step.** Before, it could show without being played.\n- **The camera lesson knows the swapped Q and E.**"
                   },
                   {
                       "id":  "ui_inspector",
@@ -47,7 +47,7 @@
                       "name":  "Mod loader",
                       "version":  "0.5.3",
                       "file":  "updates/loader.zip",
-                      "sha256":  "8b9959b20343a1117d4449a20fcfcdd13689666e03303e08378fe7db9a147423",
+                      "sha256":  "25c7ab2e43b2d91115e29ff0e91a8282238c52fce4c52af2732d51eaa443ddd6",
                       "notes":  "- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it."
                   }
               ]
