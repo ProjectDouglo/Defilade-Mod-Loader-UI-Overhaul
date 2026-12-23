@@ -26,7 +26,7 @@ extends Node
 
 signal log_added
 
-const VERSION := "0.5.0"
+const VERSION := "0.5.1"
 const MENU_MARKERS := ["SINGLE PLAYER", "MULTIPLAYER", "OPTIONS", "QUIT"]
 # Words that identify the in-game Esc menu's buttons.
 const PAUSE_SETTINGS := ["OPTIONS", "SETTINGS"]

@@ -21,6 +21,8 @@ var loader                    # mods/mod_loader.gd
 var found := []               # [{id, name, version, had, file, sha256, notes}]
 var busy := false
 var restart := false          # the loader itself was updated: takes effect at the next start
+var _asking: CanvasLayer      # the "restart now?" box, while it's up
+var _what := ""               # what was updated, for that box
 var _waiting := []            # downloaded, put in at the next start
 var _said := "Not checked yet."
 var _bad := false
@@ -82,7 +84,60 @@ func _at_start() -> void:
 	if got[1].size():
 		say.append("New: %s." % ", ".join(got[1]))
 	if say.size():
-		loader.notices.append(" ".join(say) + (" Restart the game to finish." if restart else ""))
+		var line := " ".join(say)
+		if not restart:   # otherwise the box below says it
+			loader.notices.append(line + " No restart needed.")
+		_what = line
+	_ask_restart()
+
+
+## Mods are swapped while the main menu is up. The loader itself (and anything fetched during
+## a match) only starts working at the next start, so say so and offer to do it now.
+func _ask_restart() -> void:
+	if not restart or is_instance_valid(_asking):
+		return
+	_asking = CanvasLayer.new()
+	_asking.layer = 125
+	_asking.visible = false
+	add_child(_asking)
+	while not loader._at_main_menu():   # never over a match
+		await get_tree().create_timer(1.0, true, false, true).timeout
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_asking.add_child(dim)
+	var mid := CenterContainer.new()
+	mid.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_asking.add_child(mid)
+	var m = loader.manager
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", m._box(Color(0.045, 0.05, 0.055, 0.98), Color(GOLD, 0.6), 1, 28, 24))
+	mid.add_child(box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	box.add_child(col)
+	col.add_child(m.make_label("RESTART TO FINISH THE UPDATE", 20, TEXT))
+	var l: Label = m.make_label((_what if _what != "" else "An update has been downloaded.") + " It starts working once the game has restarted.", 14, DIM)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(420, 0)
+	col.add_child(l)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	col.add_child(row)
+	row.add_child(m.make_button("RESTART NOW", _restart))
+	row.add_child(m.make_button("LATER", _asking.queue_free))
+	_asking.visible = true
+
+
+func _restart() -> void:
+	OS.set_restart_on_exit(true, OS.get_cmdline_args())
+	get_tree().quit()
+
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE and is_instance_valid(_asking) and _asking.visible:
+		get_viewport().set_input_as_handled()
+		_asking.queue_free()
 
 
 ## Fetches several, then switches the new mods on: one may need another from the same lot.
@@ -118,6 +173,7 @@ func _switch_on(list: Array) -> void:
 
 func _get_one(u: Dictionary) -> void:
 	if not await fetch(u) or u["had"] != "":
+		_ask_restart()
 		return
 	_switch_on([u])
 	var err := "" if u.get("later", false) else str(loader.mods[u["id"]]["error"])
@@ -125,6 +181,7 @@ func _get_one(u: Dictionary) -> void:
 		_busy(false, "%s is installed, but couldn't start: %s." % [u["name"], err], true)
 	else:
 		_busy(false, "%s is installed%s." % [u["name"], ". Restart the game to use it" if u.get("later", false) else " and switched on"])
+	_ask_restart()
 
 
 # ------------------------------------------------------------------ looking and fetching
@@ -330,6 +387,7 @@ func _update_all() -> void:
 		_busy(false, " ".join(got[2]), true)
 	else:
 		_busy(false, "Everything is up to date." + (" New: %s." % ", ".join(got[1]) if got[1].size() else "") + (" Restart the game to finish." if restart else ""))
+	_ask_restart()
 
 
 func _busy(on: bool, say: String, bad := false) -> void:

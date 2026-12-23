@@ -1,5 +1,7 @@
 # Mod loader
 
+## 0.5.1
+- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER.
 ## 0.5.0
 - **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; "Update automatically" switches that off or on.
 - **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.

@@ -4,10 +4,10 @@
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.6.0",
+                      "version":  "0.7.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "955fd58c790d020151edfeb6422122865523e0d3a977ebabe376e753807f3cc0",
-                      "notes":  "- **Troops that fit in each vehicle.** A seat and a number on the build cards show how many passengers a vehicle carries, not counting its own crew. Point at the card to see how many go inside and how many on the roof.\n- **Clearer locks.** A locked card names the one thing it needs next. The BUILD FIRST strip is gone.\n- **Third army list size.** BANNERS shows only each unit\u0027s picture, health and ammo.\n- **Pick a floor in a building** from a clear list.\n- **Garrison and fortify menu** matches the other panels.\n- **Outpost panel tidied.** Same information, in groups, with an explanation for every button.\n- **BACK TO SQUAD is a proper button** when you pick one man.\n- **Bigger vehicles on the cards,** and pictures that are no longer too bright.\n- **More room round the words** in every panel.\n- **Drivers are named for their own vehicle.** Every driver was called a tank driver.\n- **ALL STATS fits on the screen** for helicopters and other units with a lot to show.\n- **Rank shows on single soldiers.** Squads don\u0027t have one in the game.\n- **Unit names match everywhere,** and doubled orders and lines are gone.\n- **Long names in the Sandbox placing panel are no longer cut off.**\n- **Runs faster.** The small stutters it caused in a match are gone."
+                      "sha256":  "d55ce933bd6e48189f1e2f36f714e939ef5bfca3b0b2dd1c23418a1b631db01f",
+                      "notes":  "- **Hide the build menu.** The arrow beside it puts it away and brings it back. The map and your supply stay, and the game remembers your choice.\n- **Move men between floors.** Choose men inside a building and a list of its floors stands beside it. It shows how many men are on each one, and a click moves them. Choose half a squad to split it over two floors.\n- **STOP stays put.** It is always at the far right of the squad panel. MAKE SQUAD, BREAK UP and WHOLE SQUAD sit to its left.\n- **Even gaps between letters** in small words, like SUPPLY."
                   },
                   {
                       "id":  "dougs_bug_fixes",
@@ -20,18 +20,18 @@
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.12.0",
+                      "version":  "2.12.1",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "82f37bdb8ae19b1df7ae64e383adabc79d2ca676ed6e3050f369a39d9b888696",
-                      "notes":  "- **Loading pictures made for each map.** Soviet City, Eastern Front Village, Desert, Desert River and Realistic Autumn each have their own set, a different one each time. Generated maps show one that matches their season.\n- **New scenes.** A helicopter landing troops, tank battles, night fighting, trenches, river crossings and more.\n- **Sandbox has a proper loading screen,** with the two sides named and a picture that suits the map.\n- **Long unit names in Sandbox setup are no longer cut off.**\n- **Patch notes no longer slow the menu down.**"
+                      "sha256":  "2c39e941543337994ea7f52efc0a70f8793de4cf04e29391ead0c5af29566ad8",
+                      "notes":  "- **The ‹ arrows work everywhere.** In the map generator most of them picked the wrong value, and with 2v2 or more they did the same on the seats.\n- **No arrows where there\u0027s nothing to change**, such as your own seat, or the ground on an autumn map.\n- **Defend\u0027s Tactics and Mixes open properly.** Before, the page went blank.\n- **Text no longer runs off the edge** of the info panel after a long name.\n- **Even gaps between letters** in small words."
                   },
                   {
                       "id":  "dougs_tutorials",
                       "name":  "Doug\u0027s Tutorials",
-                      "version":  "0.4.0",
+                      "version":  "0.4.1",
                       "file":  "Defilade Mod Loader/mods/dougs_tutorials.zip",
-                      "sha256":  "1b07b0ef0f6c9f5efba3e9fead83016c3182a9f00f2545a79611ab19b7639b85",
-                      "notes":  "- **Eight short lessons in order**, each played on a real map: a card says what to do, marks where to click, and moves on when you\u0027ve done it.\n- **Four mode lessons:** Skirmish, Defend, Frontlines and Sandbox.\n- Lessons can be left, stepped back or skipped at any time, and finished ones get a gold medal.\n- **Works with or without Doug\u0027s Battle UI.** The cards mark the right spot either way.\n- **Needs Doug\u0027s Menu UI**, which has the page the lessons are on. It is switched on with this mod.\n- First release."
+                      "sha256":  "0d0a896c898e58bc551a2ddf6a405f1248f61c845796a0753e167a3efcc70796",
+                      "notes":  "- **Lessons work with the build menu hidden.** They point at the arrow that brings it back.\n- **Even gaps between letters** in small words."
                   },
                   {
                       "id":  "ui_inspector",
@@ -44,10 +44,10 @@
                   {
                       "id":  "loader",
                       "name":  "Mod loader",
-                      "version":  "0.5.0",
+                      "version":  "0.5.1",
                       "file":  "updates/loader.zip",
-                      "sha256":  "3819021c89e0a80f8e681eec0d64ae6c5294a174657c07f54511a26739c3e51f",
-                      "notes":  "- **UPDATES tab.** CHECK FOR UPDATES looks on GitHub for newer versions, and UPDATE puts them in for you. On a fresh install it does this by itself each time the game starts; \"Update automatically\" switches that off or on.\n- **New mods come too.** Mods released later are downloaded with the updates and switched on, with anything they need. One you deleted stays gone unless you ask for it.\n- **A page for each mod.** Click a mod in MODS to see what it does, point by point, and its own changelog.\n- **What\u0027s changed.** The same tab lists the changes in every mod.\n- **One folder to install.** All the mods come with the loader, each as its own zip.\n- **Mods switch on what they need.** If a mod can\u0027t work without another one, both go on together. If the other one is missing or too old, MODS and the main menu say so."
+                      "sha256":  "ee22bb8576dc114e6f4c641233500f567f353c0cc2d1f9171fb11ced5298e1db",
+                      "notes":  "- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER."
                   }
               ]
 }
