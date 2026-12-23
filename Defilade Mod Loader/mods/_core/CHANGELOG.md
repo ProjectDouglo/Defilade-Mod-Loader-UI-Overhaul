@@ -1,5 +1,9 @@
 # Mod loader
 
+## 0.5.2
+- **Errors say much more in LOGS.** Under each one: where in the game it happened, how it got there, and for updates what was downloaded and why it was refused.
+- **One press to send your logs.** COPY LOGS in the LOGS tab is now gold and easy to spot. It copies everything with your game, mod and PC details, ready to paste in a message. Your Windows name is left out.
+- **An error that keeps coming back takes one line,** with how many times it happened.
 ## 0.5.1
 - **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER.
 ## 0.5.0

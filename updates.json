@@ -44,10 +44,10 @@
                   {
                       "id":  "loader",
                       "name":  "Mod loader",
-                      "version":  "0.5.1",
+                      "version":  "0.5.2",
                       "file":  "updates/loader.zip",
-                      "sha256":  "cee0d15f02240399313d0be19c5142bde923f312e5aa1d7e09e575c177fb6ca7",
-                      "notes":  "- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER."
+                      "sha256":  "80525c9a67a8fdaeeddfb9bad675330e0ad4146308ab7a110170a99e7972616b",
+                      "notes":  "- **Errors say much more in LOGS.** Under each one: where in the game it happened, how it got there, and for updates what was downloaded and why it was refused.\n- **One press to send your logs.** COPY LOGS in the LOGS tab is now gold and easy to spot. It copies everything with your game, mod and PC details, ready to paste in a message. Your Windows name is left out.\n- **An error that keeps coming back takes one line,** with how many times it happened."
                   }
               ]
 }

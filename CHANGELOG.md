@@ -1,5 +1,13 @@
 # Changelog
 
+## v8, 23 December 2026: better logs, and one press to send them
+
+### Mod loader 0.5.2
+
+- **Errors say much more in LOGS.** Under each one: where in the game it happened, how it got there, and for updates what was downloaded and why it was refused.
+- **One press to send your logs.** COPY LOGS in the LOGS tab is now gold and easy to spot. It copies everything with your game, mod and PC details, ready to paste in a message. Your Windows name is left out.
+- **An error that keeps coming back takes one line,** with how many times it happened.
+
 ## v7, 23 December 2026: the mod loader can update itself
 
 - **Fixed "Mod loader wasn't updated: the download isn't the mod loader."** The mods updated by themselves, but the loader refused its own update. Nothing to install by hand: it works at the next start.

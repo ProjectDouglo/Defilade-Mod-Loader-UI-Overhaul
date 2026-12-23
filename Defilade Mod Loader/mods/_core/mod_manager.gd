@@ -17,6 +17,8 @@ var _root: Control
 var _list: VBoxContainer
 var _count: Label
 var _status: Label
+var _copy: Button             # COPY LOGS
+var _copies := 0              # to put its words back after the last press only
 var _search: LineEdit
 var _dialog: FileDialog
 var _paused: Node
@@ -518,7 +520,10 @@ func _render_logs() -> void:
 			tag = "WARN "
 		lines.append("[color=#%s]%s   [color=#%s]%s[/color]   %s   %s[/color]" % [
 			DIM.to_html(false), e["time"], col.to_html(false), tag,
-			_bb(e["source"]), "[color=#%s]%s[/color]" % [(TEXT if e["level"] == "info" else col).to_html(false), _bb(e["text"])]])
+			_bb(e["source"]), "[color=#%s]%s[/color]" % [(TEXT if e["level"] == "info" else col).to_html(false), _bb(str(e["text"]) + _again(e))]])
+		var more := str(e.get("more", ""))
+		if more != "":
+			lines.append("[indent][indent][color=#%s]%s[/color][/indent][/indent]" % [DIM.to_html(false), _bb(more)])
 	if lines.is_empty():
 		var why: String = "No log entries match \"%s\"." % _search.text.strip_edges() if q != "" else "Nothing logged yet."
 		_logs_view.text = "[color=#%s]%s[/color]" % [DIM.to_html(false), _bb(why)]
@@ -527,7 +532,14 @@ func _render_logs() -> void:
 
 
 func _plain_line(e: Dictionary) -> String:
-	return "%s  %s  %s: %s" % [e["time"], str(e["level"]).to_upper(), e["source"], e["text"]]
+	var out := "%s  %s  %s: %s%s" % [e["time"], str(e["level"]).to_upper(), e["source"], e["text"], _again(e)]
+	for line in str(e.get("more", "")).split("\n", false):
+		out += "\n              " + line
+	return out
+
+
+func _again(e: Dictionary) -> String:
+	return "  (%d times, last at %s)" % [e["times"], e["last"]] if int(e.get("times", 1)) > 1 else ""
 
 
 func _bb(s) -> String:
@@ -538,8 +550,18 @@ func _copy_logs() -> void:
 	var out := PackedStringArray()
 	for e in loader.log_entries:
 		out.append(_plain_line(e))
-	DisplayServer.clipboard_set("\n".join(out))
-	_set_status("Copied %d log lines to the clipboard." % out.size(), true)
+	var top: PackedStringArray = loader.about()   # so a pasted log says what it came from
+	var n: int = loader.error_count()
+	top.append("Errors: %d" % n)
+	DisplayServer.clipboard_set("\n".join(top) + "\n\n" + "\n".join(out))
+	_set_status("Copied, with your game, mod and PC details. Paste it (Ctrl+V) in a message to whoever is helping you.", true)
+	_copies += 1
+	var mine := _copies
+	_copy.custom_minimum_size.x = _copy.size.x   # keeps its width, so CLEAR stays put
+	_copy.text = "COPIED"
+	await get_tree().create_timer(2.0, true, false, true).timeout
+	if mine == _copies:
+		_copy.text = "COPY LOGS"
 
 
 func _clear_logs() -> void:
@@ -645,7 +667,13 @@ func _build() -> void:
 	foot.add_theme_constant_override("separation", 10)
 	col.add_child(foot)
 	_mods_actions = [_button("INSTALL FROM ZIP", _pick_zip), _button("OPEN MODS FOLDER", _open_folder), _button("RELOAD", _reload)]
-	_logs_actions = [_button("COPY LOGS", _copy_logs), _button("CLEAR", _clear_logs)]
+	_copy = _button("COPY LOGS", _copy_logs)   # gold: it's what to press to get help
+	_copy.add_theme_stylebox_override("normal", _box(GOLD, GOLD, 1, 16, 8))
+	_copy.add_theme_stylebox_override("hover", _box(GOLD.lightened(0.15), GOLD.lightened(0.15), 1, 16, 8))
+	_copy.add_theme_stylebox_override("pressed", _box(GOLD.darkened(0.15), GOLD, 1, 16, 8))
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		_copy.add_theme_color_override(c, Color(0.08, 0.08, 0.07))
+	_logs_actions = [_copy, _button("CLEAR", _clear_logs)]
 	for b in _mods_actions + _logs_actions:
 		foot.add_child(b)
 	foot.add_child(_spacer())

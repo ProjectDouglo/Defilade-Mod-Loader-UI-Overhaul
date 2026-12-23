@@ -22,11 +22,12 @@ extends Node
 ##             Its node has metas "mod_id" and "mod_dir" (its folder).
 ## Mod zips in mods/ (dropped in by the player) or mods/_bundled are installed at launch
 ## when the mod isn't installed yet or the zip is newer than the installed copy.
-##             Mods can write to the LOGS tab with loader.log_info/log_warn/log_error(id, text).
+##             Mods can write to the LOGS tab with loader.log_info/log_warn/log_error(id, text, details).
+##             An error also records by itself where it happened (main menu, match...) and when.
 
 signal log_added
 
-const VERSION := "0.5.1"
+const VERSION := "0.5.2"
 const MENU_MARKERS := ["SINGLE PLAYER", "MULTIPLAYER", "OPTIONS", "QUIT"]
 # Words that identify the in-game Esc menu's buttons.
 const PAUSE_SETTINGS := ["OPTIONS", "SETTINGS"]
@@ -34,6 +35,7 @@ const PAUSE_BACK := ["RESUME", "CONTINUE", "RETURN", "BACK"]
 const PAUSE_EXIT := ["QUIT", "MAIN MENU", "LEAVE", "SURRENDER", "EXIT", "DISCONNECT", "ABANDON", "FORFEIT"]
 const HIGHLIGHT_EDGE := Color("c9a464")
 const MAX_LOG := 500
+const SAME_WITHIN := 8             # an error that keeps coming back is counted, not listed again
 
 var mods_dir := ""
 var mods := {}                    # id -> info Dictionary (see read_manifest)
@@ -44,7 +46,7 @@ var pause_container: Control      # in-game Esc menu list
 var pause_button: Button          # MODS in the Esc menu
 var manager                       # _core/mod_manager.gd (CanvasLayer)
 var updater                       # _core/updater.gd (the UPDATES tab)
-var log_entries: Array = []       # {"time", "level": info|warn|error, "source", "text"}
+var log_entries: Array = []       # {"time", "level": info|warn|error, "source", "text", "more": details or "", "times": how often}
 var notices: Array = []           # lines for the main menu, besides mods that failed to start
 var tabs: Array = []              # extra MODS-screen tabs added by mods (see add_tab)
 
@@ -64,6 +66,7 @@ var _pause_was_open := false
 var _pause_diags := 3             # temporary: times to record the Esc menu layout if not found
 var _note: CanvasLayer            # the message on the main menu
 var _note_shut := ""              # the message the player closed
+var _about_logged := false        # the game and PC lines, once per start
 var _hl_logs := 3                 # temporary: times to record how the game highlights its items
 
 
@@ -211,16 +214,16 @@ func remove_tab(key: String) -> void:
 		manager.tabs_changed()
 
 
-func log_info(source: String, text: String) -> void:
-	_add_log("info", source, text)
+func log_info(source: String, text: String, more := "") -> void:
+	_add_log("info", source, text, more)
 
 
-func log_warn(source: String, text: String) -> void:
-	_add_log("warn", source, text)
+func log_warn(source: String, text: String, more := "") -> void:
+	_add_log("warn", source, text, more)
 
 
-func log_error(source: String, text: String) -> void:
-	_add_log("error", source, text)
+func log_error(source: String, text: String, more := "") -> void:
+	_add_log("error", source, text, more)
 
 
 func error_count() -> int:
@@ -236,13 +239,88 @@ func clear_log() -> void:
 	log_added.emit()
 
 
-func _add_log(level: String, source: String, text: String) -> void:
-	log_entries.append({"time": Time.get_time_string_from_system(), "level": level, "source": source, "text": text})
+func _add_log(level: String, source: String, text: String, more := "") -> void:
+	text = _private(text)
+	more = _private(more)
+	if level != "info":
+		for i in range(log_entries.size() - 1, maxi(-1, log_entries.size() - 1 - SAME_WITHIN), -1):
+			var e: Dictionary = log_entries[i]
+			if e["level"] == level and e["source"] == source and e["text"] == text:
+				e["times"] += 1
+				e["last"] = Time.get_time_string_from_system()
+				if e["times"] in [2, 10, 100, 1000]:   # now and then: it can be every frame
+					print("[modloader] %s %s: again (%d times): %s" % [level.to_upper(), source, e["times"], text])
+					log_added.emit()
+				return
+	if level == "error":
+		more = "\n".join(PackedStringArray([more, "Happened %s, %s after the game started." % [_where_now(), _long(Time.get_ticks_msec() / 1000)]])).strip_edges()
+	log_entries.append({"time": Time.get_time_string_from_system(), "level": level, "source": source, "text": text, "more": more, "times": 1, "last": ""})
 	if log_entries.size() > MAX_LOG:
 		log_entries.pop_front()
 	var tag := "" if level == "info" else level.to_upper() + " "
 	print("[modloader] %s%s: %s" % [tag, source, text])
+	for line in more.split("\n", false):
+		print("[modloader]     " + line)
 	log_added.emit()
+
+
+## Logs get shared, and a folder can hold the player's Windows name: C:/Users/<name> becomes ~.
+func _private(s: String) -> String:
+	var home := OS.get_environment("USERPROFILE")
+	if home.length() < 4:
+		return s
+	return s.replacen(home.replace("\\", "/"), "~").replacen(home, "~")
+
+
+func _long(s: int) -> String:
+	return "%d s" % s if s < 60 else "%d min %d s" % [s / 60, s % 60]
+
+
+func _where_now() -> String:
+	if _at_main_menu():
+		return "at the main menu"
+	var g = get_tree().root.get_node_or_null("Main") if is_inside_tree() else null
+	if g == null:
+		return "while the game was starting" if not _about_logged else "between screens"
+	if not is_instance_valid(menu_container) and not _about_logged:
+		return "while the game was starting"
+	var net = g.get("net_game")
+	return "in an online match" if net is Object and is_instance_valid(net) and net.get("live") == true else "in a match or while loading one"
+
+
+## The game's own version: from its settings, or as its main menu shows it.
+func _game_version() -> String:
+	var v := str(ProjectSettings.get_setting("application/config/version", ""))
+	if v != "":
+		return v
+	var top: Node = menu_container if is_instance_valid(menu_container) else null
+	while top and not (top is CanvasLayer):
+		top = top.get_parent()
+	var re := RegEx.create_from_string("v?(\\d+\\.\\d+\\.\\d+)")
+	for l in (top.find_children("*", "Label", true, false) if top else []):
+		var hit := re.search(l.text)
+		if hit:
+			return hit.get_string(1)
+	return "unknown"
+
+
+## What is needed to look into a problem: versions, PC and mods. Nothing that says who it is.
+func about() -> PackedStringArray:
+	var out := PackedStringArray()
+	out.append("Defilade %s, mod loader %s, Godot %s" % [_game_version(), VERSION, Engine.get_version_info()["string"]])
+	var size := DisplayServer.window_get_size()
+	out.append("%s %s, %s, %d GB memory, window %d x %d" % [OS.get_name(), OS.get_version(), RenderingServer.get_video_adapter_name(),
+		roundi(float(OS.get_memory_info().get("physical", 0)) / 1073741824.0), size.x, size.y])
+	var list := PackedStringArray()
+	for id in order:
+		var m: Dictionary = mods[id]
+		var state := "" if m["enabled"] else " (off)"
+		if m["enabled"] and not is_instance_valid(m["node"]):
+			state = " (NOT RUNNING: %s)" % (m["error"] if m["error"] != "" else "unknown")
+		list.append("%s %s%s" % [id, m["version"], state])
+	out.append("Mods: " + (", ".join(list) if list.size() else "none"))
+	out.append("Automatic updates: " + ("on" if bool(_cfg.get_value("updates", "auto", false)) else "off"))
+	return out
 
 
 func _log(s: String) -> void:
@@ -270,7 +348,7 @@ func _drain_capture() -> void:
 		var rel := file.substr(mods_dir.length() + 1) if file.to_lower().begins_with(mods_dir.to_lower()) else file
 		var source := rel.get_slice("/", 0) if rel.contains("/") else "loader"
 		var where := "%s line %d: " % [rel.get_file(), e["line"]] if rel != "" else ""
-		_add_log(e["level"], source, where + str(e["text"]))
+		_add_log(e["level"], source, where + str(e["text"]), str(e.get("more", "")))
 
 
 # ---------------------------------------------------------------- mods
@@ -512,6 +590,7 @@ func _install_zip(zip_path: String) -> Dictionary:
 
 	var target := mods_dir.path_join(id)
 	var count := 0
+	var failed := PackedStringArray()
 	for f in files:
 		if f.ends_with("/"):
 			continue
@@ -527,7 +606,11 @@ func _install_zip(zip_path: String) -> Dictionary:
 			fa.store_buffer(z.read_file(f))
 			fa.close()
 			count += 1
+		else:
+			failed.append("%s: %s" % [rel, error_string(FileAccess.get_open_error())])
 	z.close()
+	if failed.size():
+		log_warn(id, "%d of its files couldn't be written." % failed.size(), "\n".join(failed.slice(0, 8)))
 
 	scan()
 	if not mods.has(id):
@@ -894,6 +977,9 @@ func _inject_main(box: Control) -> void:
 	menu_container = box
 	menu_button = b
 	log_info("loader", "MODS button added to the main menu.")
+	if not _about_logged:
+		_about_logged = true
+		log_info("loader", "About this game and PC:", "\n".join(about()))
 
 	var font := b.get_theme_font("font")
 	if manager:

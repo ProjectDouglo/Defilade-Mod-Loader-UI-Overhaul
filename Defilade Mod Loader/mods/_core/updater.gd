@@ -24,6 +24,7 @@ var restart := false          # the loader itself was updated: takes effect at t
 var _asking: CanvasLayer      # the "restart now?" box, while it's up
 var _what := ""               # what was updated, for that box
 var _waiting := []            # downloaded, put in at the next start
+var _list_note := ""          # how the list arrived, for the log
 var _said := "Not checked yet."
 var _bad := false
 var _status: Label
@@ -193,12 +194,15 @@ func check() -> void:
 	_busy(true, "Looking for updates...")
 	var r: Array = await _download(LIST)
 	found = []
+	_list_note = r[2]
 	if r[0] != "":
 		_busy(false, "Couldn't check for updates: %s." % r[0], true)
+		loader.log_warn("updates", _said, r[2])   # often only no internet, so not an error
 		return
 	var data = JSON.parse_string(r[1].get_string_from_utf8())
 	if not (data is Dictionary) or not (data.get("files") is Array):
 		_busy(false, "Couldn't check for updates: the list can't be read.", true)
+		loader.log_error("updates", _said, "%s\nIt starts with: %s" % [r[2], r[1].slice(0, 120).get_string_from_utf8().replace("\n", " ")])
 		return
 	_remember()
 	var known: Array = loader._cfg.get_value("updates", "known", [])
@@ -225,7 +229,10 @@ func check() -> void:
 	if fresh:
 		say.append("%d new mod%s" % [fresh, "" if fresh == 1 else "s"])
 	_busy(false, " and ".join(say) + " ready." if say.size() else "Everything is up to date.")
-	loader.log_info("updates", _said)
+	var what := PackedStringArray([_list_note])
+	for u in found:
+		what.append("%s %s, here: %s" % [u["name"], u["version"], u["had"] if u["had"] != "" else "not installed"])
+	loader.log_info("updates", _said, "\n".join(what))
 
 
 ## Downloads one, checks it and puts it in place. True if it worked.
@@ -233,15 +240,20 @@ func fetch(u: Dictionary) -> bool:
 	if busy:
 		return false
 	_busy(true, "Downloading %s %s..." % [u["name"], u["version"]])
+	_put_note = ""
 	var r: Array = await _download(u["file"])
 	var why: String = r[0]
-	if why == "" and _sha(r[1]) != u["sha256"]:
+	var got := _sha(r[1]) if r[1].size() else "empty"
+	if why == "" and got != u["sha256"]:
 		why = "the download doesn't match the list. If it was only just released, try again in a few minutes"
 	if why == "":
 		why = _put(u, r[1])
 	if why != "":
 		_busy(false, "%s wasn't updated: %s." % [u["name"], why], true)
-		loader.log_error("updates", _said)
+		loader.log_error("updates", _said, "\n".join(PackedStringArray([
+			"Going from %s to %s" % [u["had"] if u["had"] != "" else "not installed", u["version"]],
+			"Download: " + r[2], "List: " + _list_note,
+			"Checksum: the list says %s, the download is %s" % [u["sha256"].left(12), got.left(12)], _put_note])).strip_edges())
 		return false
 	found.erase(u)
 	var later: bool = u["id"] == LOADER or u.get("later", false)
@@ -251,6 +263,9 @@ func fetch(u: Dictionary) -> bool:
 	_busy(false, ("%s %s is ready. Restart the game to finish." if later else "%s is now %s.") % [u["name"], u["version"]])
 	loader.log_info("updates", _said)
 	return true
+
+
+var _put_note := ""           # more about why putting it in place failed, for the log
 
 
 func _put(u: Dictionary, bytes: PackedByteArray) -> String:
@@ -286,11 +301,13 @@ func _put_loader(tmp: String) -> String:
 	if z.open(tmp) != OK:
 		return "the download isn't a zip"
 	var files := {}
-	for f in z.get_files():
+	var names := z.get_files()
+	for f in names:
 		if f == "mod_loader.gd" or (f.begins_with("_core/") and f.count("/") == 1 and not f.contains("..") and f.get_extension() in ["gd", "md"]):
 			files[f] = z.read_file(f)
 	z.close()
 	if not files.has("mod_loader.gd") or not files.has("_core/mod_manager.gd"):
+		_put_note = "In the zip: " + ", ".join(names.slice(0, 12))
 		return "the download isn't the mod loader"
 	for f in files:   # all written beside the old ones first, then swapped
 		if not _write(loader.mods_dir.path_join(f + ".new"), files[f]):
@@ -306,6 +323,7 @@ func _put_loader(tmp: String) -> String:
 func _write(path: String, bytes: PackedByteArray) -> bool:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
+		_put_note = "Writing %s: %s" % [path.get_file(), error_string(FileAccess.get_open_error())]
 		return false
 	f.store_buffer(bytes)
 	var ok := f.get_error() == OK
@@ -320,7 +338,7 @@ func _sha(bytes: PackedByteArray) -> String:
 	return h.finish().hex_encode()
 
 
-## [why it failed or "", the bytes]. (Not called _get: Godot calls that for any property.)
+## [why it failed or "", the bytes, how it went (for the log)]. (Not called _get: Godot calls that for any property.)
 func _download(file: String) -> Array:
 	var home := str(loader._cfg.get_value("updates", "source", HOME))   # for testing a release before it's out
 	var req := HTTPRequest.new()
@@ -332,14 +350,24 @@ func _download(file: String) -> Array:
 		parts.append(p.uri_encode())
 	if req.request(home + "/".join(parts), ["User-Agent: DefiladeModLoader"]) != OK:
 		req.queue_free()
-		return ["the request couldn't be made", PackedByteArray()]
+		return ["the request couldn't be made", PackedByteArray(), "%s from %s" % [file, home]]
+	var t0 := Time.get_ticks_msec()
 	var r: Array = await req.request_completed
 	req.queue_free()
+	var how := "%s, answer %d, %d bytes in %.1f s" % [file, r[1], r[3].size(), (Time.get_ticks_msec() - t0) / 1000.0]
+	if home != HOME:
+		how += ", from " + home
 	if r[0] != HTTPRequest.RESULT_SUCCESS:
-		return ["it took too long" if r[0] == HTTPRequest.RESULT_TIMEOUT else "GitHub couldn't be reached. Check your internet connection", PackedByteArray()]
+		how += ", connection problem %d (%s)" % [r[0], ["ok", "size mismatch", "can't connect", "can't find the site", "connection error", "secure connection failed",
+			"no response", "too big", "can't unpack", "request failed", "can't open file", "can't write file", "too many redirects", "timed out"][clampi(r[0], 0, 13)]]
+	for h in r[2]:   # GitHub hands out a saved copy for some minutes: how old this one is
+		if h.to_lower().begins_with("source-age:"):
+			how += ", GitHub's copy is %s s old" % h.get_slice(":", 1).strip_edges()
+	if r[0] != HTTPRequest.RESULT_SUCCESS:
+		return ["it took too long" if r[0] == HTTPRequest.RESULT_TIMEOUT else "GitHub couldn't be reached. Check your internet connection", PackedByteArray(), how]
 	if r[1] != 200:
-		return ["nothing has been released there yet" if r[1] == 404 else "GitHub answered with error %d" % r[1], PackedByteArray()]
-	return ["", r[3]]
+		return ["nothing has been released there yet" if r[1] == 404 else "GitHub answered with error %d" % r[1], PackedByteArray(), how]
+	return ["", r[3], how]
 
 
 # ------------------------------------------------------------------ the tab

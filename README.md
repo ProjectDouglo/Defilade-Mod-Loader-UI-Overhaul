@@ -1,4 +1,4 @@
-# Defilade - Mod Loader & UI Overhaul v7
+# Defilade - Mod Loader & UI Overhaul v8
 
 Five mods for Defilade and a **MODS** screen to switch them on and off, in one folder.
 
