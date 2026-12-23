@@ -1,5 +1,9 @@
 # Changelog
 
+## v7, 23 December 2026: the mod loader can update itself
+
+- **Fixed "Mod loader wasn't updated: the download isn't the mod loader."** The mods updated by themselves, but the loader refused its own update. Nothing to install by hand: it works at the next start.
+
 ## v6, 23 December 2026: new battle panels, one floor list and a steel padlock
 
 ### Doug's Battle UI 0.8.0

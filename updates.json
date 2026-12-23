@@ -46,7 +46,7 @@
                       "name":  "Mod loader",
                       "version":  "0.5.1",
                       "file":  "updates/loader.zip",
-                      "sha256":  "ee22bb8576dc114e6f4c641233500f567f353c0cc2d1f9171fb11ced5298e1db",
+                      "sha256":  "cee0d15f02240399313d0be19c5142bde923f312e5aa1d7e09e575c177fb6ca7",
                       "notes":  "- **Says when a restart is needed.** Mods update without one. When the mod loader itself has an update, a box offers RESTART NOW or LATER."
                   }
               ]
