@@ -1,5 +1,29 @@
 # Changelog
 
+## v10, 23 December 2026: an AIR tab, outpost rings, new Frontlines and Defend bars, and camera keys
+
+### Doug's Battle UI 0.10.0
+
+- **AIR tab.** Helicopters and air strikes have their own tab in the build menu. ARMOUR keeps trucks, vehicles that carry men, tanks and big guns. Helicopters are listed again, and each says when it still needs a helipad and how far that is built.
+- **Outpost rings.** Click an outpost with an observer: blue shows how far he sees, red how far its mortar can hit, and dashed red what is too near for it. The eye beside OBSERVER hides the panel so only the rings show.
+- **New top bar in Frontlines.** Morale has the same bar as tickets in a Skirmish: who holds each town, how fast you are losing and why, the time, and the pay.
+- **New top bar in Defend.** The same style again: how whole your HQ is, how much of the wave is left and where the next one comes, the wave number, the countdown, START NOW, and how strong the enemy has grown.
+- **Your men's seats on Frontlines cards.** The number by the chair is how many of your men a vehicle carries.
+- **Camera keys.** Q and E turn the camera slowly, SHIFT+Q and SHIFT+E snap it to the nearest normal angle. SHIFT with WASD moves it fast. Hold SHIFT and the mouse wheel and drag to tilt it, and click the wheel to go back. MAKE A SQUAD moved to CTRL+S to make room.
+- **Buildings follow your men.** The floor you see is the one your chosen men are on, and the floor list marks where they were sent.
+- **Houses with one floor** have the same panel as tall buildings.
+- **Bases say what you are short of.** A forward base shows how much supply it needs and how much you have, live. NEXT LOAD says when supply next arrives.
+- **The man you click is lit up** in his squad's card.
+- **Point at the sign over a soldier** to see what it means.
+- **Clearer words for unfinished buildings.** A card says how far the building is built and that it needs men, not just BUILDING 0%.
+- **Fixed: the build menu's panel was too tall** and blocked clicks under its last card.
+- **Fixed: a floor order's arrow was drawn over ROOF.**
+- **Fixed: the arrow that hides the build menu** sits level and has a small gap.
+
+### Doug's Tutorials 0.4.2
+
+- **Lessons know the AIR tab** and the new camera keys.
+
 ## v9, 23 December 2026: keys for the battle panels, and your version on the main menu
 
 ### Doug's Battle UI 0.9.0

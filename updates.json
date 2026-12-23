@@ -1,14 +1,14 @@
 {
     "format":  1,
-    "release":  "v9",
+    "release":  "v10",
     "files":  [
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.9.0",
+                      "version":  "0.10.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "74f7ddde6fb3d1aa60439beb44d07837336778ab78cbf5c4f8a90c7adfa2d500",
-                      "notes":  "- **Keys for the panels.** B opens and closes the build menu, M the supply strip and map, J the army list, and SHIFT+J switches the army list between cards, small cards and banners.\n- **I hides the whole battle screen,** for a clear look or a picture, and brings it back. Menus still open while it is hidden.\n- **Change any of them** on the game\u0027s own HOTKEYS page. The tooltips always show the key you chose.\n- **MARK A MOMENT moved from M to SHIFT+M,** to make room for the map.\n- **Fixed: a tooltip kept showing the old key** after you changed it on the HOTKEYS page.\n- **Fixed: a panel could be slow to redraw** after a click when many were open."
+                      "sha256":  "896ad57421a593d8267aab1c119c22feca4f8a2261e6faf47e8e6fff9588c193",
+                      "notes":  "- **AIR tab.** Helicopters and air strikes have their own tab in the build menu. ARMOUR keeps trucks, vehicles that carry men, tanks and big guns. Helicopters are listed again, and each says when it still needs a helipad and how far that is built.\n- **Outpost rings.** Click an outpost with an observer: blue shows how far he sees, red how far its mortar can hit, and dashed red what is too near for it. The eye beside OBSERVER hides the panel so only the rings show.\n- **New top bar in Frontlines.** Morale has the same bar as tickets in a Skirmish: who holds each town, how fast you are losing and why, the time, and the pay.\n- **New top bar in Defend.** The same style again: how whole your HQ is, how much of the wave is left and where the next one comes, the wave number, the countdown, START NOW, and how strong the enemy has grown.\n- **Your men\u0027s seats on Frontlines cards.** The number by the chair is how many of your men a vehicle carries.\n- **Camera keys.** Q and E turn the camera slowly, SHIFT+Q and SHIFT+E snap it to the nearest normal angle. SHIFT with WASD moves it fast. Hold SHIFT and the mouse wheel and drag to tilt it, and click the wheel to go back. MAKE A SQUAD moved to CTRL+S to make room.\n- **Buildings follow your men.** The floor you see is the one your chosen men are on, and the floor list marks where they were sent.\n- **Houses with one floor** have the same panel as tall buildings.\n- **Bases say what you are short of.** A forward base shows how much supply it needs and how much you have, live. NEXT LOAD says when supply next arrives.\n- **The man you click is lit up** in his squad\u0027s card.\n- **Point at the sign over a soldier** to see what it means.\n- **Clearer words for unfinished buildings.** A card says how far the building is built and that it needs men, not just BUILDING 0%.\n- **Fixed: the build menu\u0027s panel was too tall** and blocked clicks under its last card.\n- **Fixed: a floor order\u0027s arrow was drawn over ROOF.**\n- **Fixed: the arrow that hides the build menu** sits level and has a small gap."
                   },
                   {
                       "id":  "dougs_bug_fixes",
@@ -29,10 +29,10 @@
                   {
                       "id":  "dougs_tutorials",
                       "name":  "Doug\u0027s Tutorials",
-                      "version":  "0.4.1",
+                      "version":  "0.4.2",
                       "file":  "Defilade Mod Loader/mods/dougs_tutorials.zip",
-                      "sha256":  "0d0a896c898e58bc551a2ddf6a405f1248f61c845796a0753e167a3efcc70796",
-                      "notes":  "- **Lessons work with the build menu hidden.** They point at the arrow that brings it back.\n- **Even gaps between letters** in small words."
+                      "sha256":  "53897132f3046666467b5e1983c1cfdbc4f5fbe8b6cb616a57f5b13d7c422d3a",
+                      "notes":  "- **Lessons know the AIR tab** and the new camera keys."
                   },
                   {
                       "id":  "ui_inspector",
@@ -47,7 +47,7 @@
                       "name":  "Mod loader",
                       "version":  "0.5.3",
                       "file":  "updates/loader.zip",
-                      "sha256":  "1f02917272c3a6b52453a45278f6a66d11bc16b5ec66c41e4a4e25504e43a0ac",
+                      "sha256":  "8b9959b20343a1117d4449a20fcfcdd13689666e03303e08378fe7db9a147423",
                       "notes":  "- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it."
                   }
               ]
