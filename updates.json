@@ -1,30 +1,30 @@
 {
     "format":  1,
-    "release":  "v11",
+    "release":  "v12",
     "files":  [
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.11.0",
+                      "version":  "0.12.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "dbd174f8e60273653f86d4aee04a25c9e9b5efdd68a948d4c1fe38363837bea1",
-                      "notes":  "- **Q and E snap, SHIFT+Q and SHIFT+E turn slowly.** They have swapped places, because grass on hills creeps while the view turns slowly.\n- **Fixed: SHIFT+S moves the camera fast,** like SHIFT with W, A and D.\n- **Saving up shows.** Build cards, and the BUY rows of a base or outpost, fill up as supply comes in, so you can see how close you are.\n- **A base always says what you are short of,** such as HAVE 72 OF 308, even if you could never afford it yet in this match.\n- **Fixed: the outpost panel jittered** when you moved the view, worst when zoomed in. It now stands still beside the build menu.\n- **Fixed: town letters ran off the top right corner** in matches with many sides. Your lorries show there, as in every other Skirmish.\n- **Fixed: GARRISON and FORTIFY could open under the squad panel.**"
+                      "sha256":  "6b278e9f6444b970056744cb243e3c1d5ac9af7707d9bd3b9c98bcde77ad3b47",
+                      "notes":  "- **A base that is cut off says why, and how to fix it.** Point at it or click it: a bridge is down, the base behind it isn\u0027t finished (and how far away that is), its own building isn\u0027t finished, or the base behind it is gone."
                   },
                   {
                       "id":  "dougs_bug_fixes",
                       "name":  "Doug\u0027s Bug Fixes",
-                      "version":  "0.4.0",
+                      "version":  "0.4.1",
                       "file":  "Defilade Mod Loader/mods/dougs_bug_fixes.zip",
-                      "sha256":  "cbe0769694e2451ab04f29d3812cee3a708dea34d4138e614fcd1b54053951a4",
-                      "notes":  "- **A drone pilot bought at an outpost gets more drones.** After the first four they stood too far from the crates and never went back for more. Now a pilot who runs out takes a new set from the outpost\u0027s own crates: it takes 8 seconds and costs one crate. Online, the host needs this mod for it to work."
+                      "sha256":  "b228cf7ff4dd4274fd6fcd343df6ade03b233ccb03abc6020aea340b4cbd87db",
+                      "notes":  "- **Fixed: a lorry\u0027s arrival timer was drawn again and again on top of itself,** most visibly in Defend. This was our own bug. Now each lorry has one timer.\n- **The timer stays still while paused** in Defend and Frontlines too."
                   },
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.13.1",
+                      "version":  "2.14.0",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "e9c51944fe406c4c66d951b788843b6ae9f8ed07afc4c60bd5a38cfa067b4a63",
-                      "notes":  "- **Fixed: DONE on WHO PLAYS IN THIS MATCH.** A quick second click opened the page again, so it looked as if DONE did nothing.\n- **Fixed: the medal on A REAL BATTLE** showed for people who never played it. It is earned by reaching the battle\u0027s last step."
+                      "sha256":  "7b14925ab1684007ddb20ad2710c00202fe2075a4e2fb347e9ad71a7290573d2",
+                      "notes":  "- **‹ and › on every setting in the multiplayer lobby.** Step forward or back. Right-click and the left arrow key also go back.\n- **Bots are handled on their own seat.** Click an open seat or + ADD BOT to add one, ‹ and › to change its general, and × to take it out. SIT HERE is its own button, so you no longer change side by accident. FILL WITH BOTS and CLEAR BOTS do a whole side at once.\n- **One-click difficulty for all bots:** EASY, MEDIUM, HARD or INSANE. In Skirmish and Infantry the bots get 50%, 100%, 150% or 200% supply. In Defend the first wave has 1, 2, 3 or 4 IFVs, and waves grow by 50%, 70%, 70% or 100%. MEDIUM is what the game starts on, and says DEFAULT. Frontlines has no difficulty row, because the game has no such setting there.\n- **Pick a colour.** Click the colour square on your seat, or on a bot\u0027s, and choose from the ones that are free. Players already in the lobby see a bot\u0027s colour once the match starts.\n- **Each side says YOUR SIDE or ENEMY,** and you choose its army on the side itself.\n- **Clearer names for settings:** Rules, Army size limit, Runs on whose PC, Bot general and Bot supply.\n- **The map generator has its own page,** with a large picture of the map and the settings in groups. New maps fade in."
                   },
                   {
                       "id":  "dougs_tutorials",
@@ -47,7 +47,7 @@
                       "name":  "Mod loader",
                       "version":  "0.5.3",
                       "file":  "updates/loader.zip",
-                      "sha256":  "25c7ab2e43b2d91115e29ff0e91a8282238c52fce4c52af2732d51eaa443ddd6",
+                      "sha256":  "ae5b210b22df8e231bae1f7c86dda5d489146fe49758ce0bf5d3142254b9ef47",
                       "notes":  "- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it."
                   }
               ]

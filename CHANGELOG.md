@@ -1,5 +1,26 @@
 # Changelog
 
+## v12, 24 December 2026: an easier multiplayer lobby, bot difficulty, and help for bases that are cut off
+
+### Doug's Battle UI 0.12.0
+
+- **A base that is cut off says why, and how to fix it.** Point at it or click it: a bridge is down, the base behind it isn't finished (and how far away that is), its own building isn't finished, or the base behind it is gone.
+
+### Doug's Menu UI 2.14.0
+
+- **‹ and › on every setting in the multiplayer lobby.** Step forward or back. Right-click and the left arrow key also go back.
+- **Bots are handled on their own seat.** Click an open seat or + ADD BOT to add one, ‹ and › to change its general, and × to take it out. SIT HERE is its own button, so you no longer change side by accident. FILL WITH BOTS and CLEAR BOTS do a whole side at once.
+- **One-click difficulty for all bots:** EASY, MEDIUM, HARD or INSANE. In Skirmish and Infantry the bots get 50%, 100%, 150% or 200% supply. In Defend the first wave has 1, 2, 3 or 4 IFVs, and waves grow by 50%, 70%, 70% or 100%. MEDIUM is what the game starts on, and says DEFAULT. Frontlines has no difficulty row, because the game has no such setting there.
+- **Pick a colour.** Click the colour square on your seat, or on a bot's, and choose from the ones that are free. Players already in the lobby see a bot's colour once the match starts.
+- **Each side says YOUR SIDE or ENEMY,** and you choose its army on the side itself.
+- **Clearer names for settings:** Rules, Army size limit, Runs on whose PC, Bot general and Bot supply.
+- **The map generator has its own page,** with a large picture of the map and the settings in groups. New maps fade in.
+
+### Doug's Bug Fixes 0.4.1
+
+- **Fixed: a lorry's arrival timer was drawn again and again on top of itself,** most visibly in Defend. This was our own bug. Now each lorry has one timer.
+- **The timer stays still while paused** in Defend and Frontlines too.
+
 ## v11, 23 December 2026: drone pilots restock, steadier outposts, and simpler camera keys
 
 ### Doug's Battle UI 0.11.0
