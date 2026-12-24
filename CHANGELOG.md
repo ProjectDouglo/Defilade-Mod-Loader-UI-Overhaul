@@ -6,8 +6,11 @@
 
 - **A base that is cut off says why, and how to fix it.** Point at it or click it: a bridge is down, the base behind it isn't finished (and how far away that is), its own building isn't finished, or the base behind it is gone.
 
-### Doug's Menu UI 2.14.0
+### Doug's Menu UI 2.14.1
 
+- **Fixed: picking a game mode in the lobby flicked through all the others** on the way. It now goes straight to the one you picked.
+- **Fixed: the map page closed itself** when you changed a setting on it. It says DRAWING THE MAP while the new one is made, and a click in that moment still counts.
+- **Fixed: words cut off in the lobby.** The Infantry map's description ran under the buttons, and long help could run out of its box.
 - **‹ and › on every setting in the multiplayer lobby.** Step forward or back. Right-click and the left arrow key also go back.
 - **Bots are handled on their own seat.** Click an open seat or + ADD BOT to add one, ‹ and › to change its general, and × to take it out. SIT HERE is its own button, so you no longer change side by accident. FILL WITH BOTS and CLEAR BOTS do a whole side at once.
 - **One-click difficulty for all bots:** EASY, MEDIUM, HARD or INSANE. In Skirmish and Infantry the bots get 50%, 100%, 150% or 200% supply. In Defend the first wave has 1, 2, 3 or 4 IFVs, and waves grow by 50%, 70%, 70% or 100%. MEDIUM is what the game starts on, and says DEFAULT. Frontlines has no difficulty row, because the game has no such setting there.
@@ -20,6 +23,10 @@
 
 - **Fixed: a lorry's arrival timer was drawn again and again on top of itself,** most visibly in Defend. This was our own bug. Now each lorry has one timer.
 - **The timer stays still while paused** in Defend and Frontlines too.
+
+### Mod loader 0.5.4
+
+- **Fixed: version numbers in the updates log** ran on from the line above. Each now has its own line with a gap, in bigger numbers.
 
 ## v11, 23 December 2026: drone pilots restock, steadier outposts, and simpler camera keys
 

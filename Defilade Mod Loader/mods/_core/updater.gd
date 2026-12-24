@@ -487,7 +487,7 @@ func _changes() -> String:
 
 
 func _head(s: String) -> String:
-	return "[font_size=18][color=#%s]%s[/color][/font_size]\n" % [TEXT.to_html(false), s.replace("[", "[lb]")]
+	return "[font_size=21][color=#%s]%s[/color][/font_size]\n" % [TEXT.to_html(false), s.replace("[", "[lb]")]
 
 
 ## The little markdown our changelogs use: ## version, - point, **bold**, wrapped lines.
@@ -498,7 +498,7 @@ func markdown(md: String) -> String:
 		if line.begins_with("# ") or line == "":
 			continue
 		if line.begins_with("#"):
-			out.append("[color=#%s]%s[/color]" % [GOLD.to_html(false), line.lstrip("# ")])
+			out.append("[font_size=17][color=#%s]%s[/color][/font_size]" % [GOLD.to_html(false), line.lstrip("# ")])
 		elif line.begins_with("- "):
 			out.append("  •  " + line.substr(2))
 		elif out.size():
@@ -509,6 +509,8 @@ func markdown(md: String) -> String:
 		if out[i].begins_with("  •  "):
 			out[i] = "[indent]•  %s[/indent]" % out[i].substr(5)
 	var text := "\n".join(out).replace("[/indent]\n", "[/indent]")
+	# the version after a point needs a line of its own, with a little room above it
+	text = text.replace("[/indent][font_size=17]", "[/indent]\n[font_size=17]")
 	var bits := text.split("**")
 	for i in range(1, bits.size(), 2):
 		bits[i] = "[color=#%s]%s[/color]" % [TEXT.to_html(false), bits[i]]

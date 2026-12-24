@@ -21,10 +21,10 @@
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.14.0",
+                      "version":  "2.14.1",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "7b14925ab1684007ddb20ad2710c00202fe2075a4e2fb347e9ad71a7290573d2",
-                      "notes":  "- **‹ and › on every setting in the multiplayer lobby.** Step forward or back. Right-click and the left arrow key also go back.\n- **Bots are handled on their own seat.** Click an open seat or + ADD BOT to add one, ‹ and › to change its general, and × to take it out. SIT HERE is its own button, so you no longer change side by accident. FILL WITH BOTS and CLEAR BOTS do a whole side at once.\n- **One-click difficulty for all bots:** EASY, MEDIUM, HARD or INSANE. In Skirmish and Infantry the bots get 50%, 100%, 150% or 200% supply. In Defend the first wave has 1, 2, 3 or 4 IFVs, and waves grow by 50%, 70%, 70% or 100%. MEDIUM is what the game starts on, and says DEFAULT. Frontlines has no difficulty row, because the game has no such setting there.\n- **Pick a colour.** Click the colour square on your seat, or on a bot\u0027s, and choose from the ones that are free. Players already in the lobby see a bot\u0027s colour once the match starts.\n- **Each side says YOUR SIDE or ENEMY,** and you choose its army on the side itself.\n- **Clearer names for settings:** Rules, Army size limit, Runs on whose PC, Bot general and Bot supply.\n- **The map generator has its own page,** with a large picture of the map and the settings in groups. New maps fade in."
+                      "sha256":  "2cb8f8ee5e67853a572d3890d454881dd55fe11022636e058cc4b5126f4ed338",
+                      "notes":  "- **Fixed: picking a game mode in the lobby flicked through all the others** on the way. It now goes straight to the one you picked.\n- **Fixed: the map page closed itself** when you changed a setting on it. It says DRAWING THE MAP while the new one is made, and a click in that moment still counts.\n- **Fixed: words cut off in the lobby.** The Infantry map\u0027s description ran under the buttons, and long help could run out of its box."
                   },
                   {
                       "id":  "dougs_tutorials",
@@ -45,10 +45,10 @@
                   {
                       "id":  "loader",
                       "name":  "Mod loader",
-                      "version":  "0.5.3",
+                      "version":  "0.5.4",
                       "file":  "updates/loader.zip",
-                      "sha256":  "ae5b210b22df8e231bae1f7c86dda5d489146fe49758ce0bf5d3142254b9ef47",
-                      "notes":  "- **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it."
+                      "sha256":  "7de1322ad4aaf6c2a5c7d9b7d24eb880c812bf2204f69c4ec7e179d12c484114",
+                      "notes":  "- **Fixed: version numbers in the updates log** ran on from the line above. Each now has its own line with a gap, in bigger numbers."
                   }
               ]
 }

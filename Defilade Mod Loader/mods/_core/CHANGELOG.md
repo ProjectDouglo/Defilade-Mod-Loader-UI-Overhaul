@@ -1,5 +1,7 @@
 # Mod loader
 
+## 0.5.4
+- **Fixed: version numbers in the updates log** ran on from the line above. Each now has its own line with a gap, in bigger numbers.
 ## 0.5.3
 - **Knows which release of the whole set you have.** It moves on only when every part is up to date, and COPY LOGS includes it.
 ## 0.5.2
