@@ -1,38 +1,38 @@
 {
     "format":  1,
-    "release":  "v12",
+    "release":  "v13",
     "files":  [
                   {
                       "id":  "dougs_battle_ui",
                       "name":  "Doug\u0027s Battle UI",
-                      "version":  "0.12.0",
+                      "version":  "0.13.0",
                       "file":  "Defilade Mod Loader/mods/dougs_battle_ui.zip",
-                      "sha256":  "6b278e9f6444b970056744cb243e3c1d5ac9af7707d9bd3b9c98bcde77ad3b47",
-                      "notes":  "- **A base that is cut off says why, and how to fix it.** Point at it or click it: a bridge is down, the base behind it isn\u0027t finished (and how far away that is), its own building isn\u0027t finished, or the base behind it is gone."
+                      "sha256":  "fa1fdbce568813c9e4b6025e4de5f6f582ee7c152f8a8e23fa4cf0a9bc1c7fdf",
+                      "notes":  "- **Pick men, then click a vehicle, and choose: FOLLOW IT or GET IN.** The buttons open under the vehicle. A right-click no longer sends them straight in. Engineers get REPAIR there too, and right-dragging for cover still works.\n- **UNLOAD AT DESTINATION.** The men get out by themselves where the vehicle stops, at the last stop if you gave it several with SHIFT. It counts for one trip, and is on the vehicle\u0027s panel as well.\n- **ORDERS buttons in an outpost\u0027s unit list.** Each unit has one. It opens what that unit can do right beside the list: fire mission, smoke, drone, grenades, stance and holding fire. The list stays open for the next unit.\n- **REMOVE THIS BASE.** A button on a base\u0027s panel, which asks you to click again to be sure. With a build card in hand you can also right-click a base or outpost twice.\n- **Fixed: a removed base came back.** In Defend and Frontlines it returned after two seconds, and online the host never heard that you removed it. Online, the host needs this mod too.\n- **A missile team says why it isn\u0027t firing:** packed up, setting up, holding fire, no enemy in sight, something in the way, too close, out of range or no missiles left.\n- **Clicking a helipad opens the AIR tab,** not ARMOUR.\n- **Town names have their letter:** TOWN A, TOWN B and so on, the same as on the flags at the top.\n- **Fixed: SHOW VISION seemed not to work.** The switch changed half a second late, so a second click turned it off again. All switches now change at once. Vehicles that have no vision to show no longer offer it."
                   },
                   {
                       "id":  "dougs_bug_fixes",
                       "name":  "Doug\u0027s Bug Fixes",
-                      "version":  "0.4.1",
+                      "version":  "0.5.0",
                       "file":  "Defilade Mod Loader/mods/dougs_bug_fixes.zip",
-                      "sha256":  "b228cf7ff4dd4274fd6fcd343df6ade03b233ccb03abc6020aea340b4cbd87db",
-                      "notes":  "- **Fixed: a lorry\u0027s arrival timer was drawn again and again on top of itself,** most visibly in Defend. This was our own bug. Now each lorry has one timer.\n- **The timer stays still while paused** in Defend and Frontlines too."
+                      "sha256":  "fb0a44f082e1affd7b6775fc4b560495f01b92a0ad3f5f11334b2b18f08af8b7",
+                      "notes":  "- **Fixed: enemy groups in Defend stopped on the way and just stood there.** Some waited two to three and a half minutes with nobody shooting at them, until you went to them. Now they get their attack order again after a minute, or after four if their bridge is still being laid. Online, the host needs this mod for it to work."
                   },
                   {
                       "id":  "dougs_menu_ui",
                       "name":  "Doug\u0027s Menu UI",
-                      "version":  "2.14.1",
+                      "version":  "2.15.0",
                       "file":  "Defilade Mod Loader/mods/dougs_menu_ui.zip",
-                      "sha256":  "2cb8f8ee5e67853a572d3890d454881dd55fe11022636e058cc4b5126f4ed338",
-                      "notes":  "- **Fixed: picking a game mode in the lobby flicked through all the others** on the way. It now goes straight to the one you picked.\n- **Fixed: the map page closed itself** when you changed a setting on it. It says DRAWING THE MAP while the new one is made, and a click in that moment still counts.\n- **Fixed: words cut off in the lobby.** The Infantry map\u0027s description ran under the buttons, and long help could run out of its box."
+                      "sha256":  "ee80fed34b682ccdb96f6c6dd5094822da050af225ee715b32644e9cac73a495",
+                      "notes":  "- **A new lobby for when somebody else hosts.** The map is large, the host\u0027s rules are a plain list, and only what you can change is a button: your seat, your colour and READY.\n- **YOUR COLOUR is a row of squares.** Click the one you want. Colours other players have are crossed out.\n- **Fixed: › on the map settings did nothing** when a friend was in your lobby or you clicked fast. It now works like ‹, in single player too.\n- **Accepting a Steam invite opens the lobby,** whichever menu page you are on.\n- **A big message while the host starts the match:** how long it has taken, about how long is left, which step it is on, and whether the host is still connected.\n- **Loading screens show the time** and about how long is left. The estimate comes from your own earlier matches, so the first of each kind has none."
                   },
                   {
                       "id":  "dougs_tutorials",
                       "name":  "Doug\u0027s Tutorials",
-                      "version":  "0.4.3",
+                      "version":  "0.4.4",
                       "file":  "Defilade Mod Loader/mods/dougs_tutorials.zip",
-                      "sha256":  "8531295ca83e13efd63682258c76f0caef5e49560a93aea0267788bc8e8d1bea",
-                      "notes":  "- **The game\u0027s own guided battle earns its medal at its last step.** Before, it could show without being played.\n- **The camera lesson knows the swapped Q and E.**"
+                      "sha256":  "2b26420d070ca9456bbbecac2dc8a36b543724d0c1f262d0dd1f2b2e1367956d",
+                      "notes":  "- The lesson on repairs describes the new REPAIR button."
                   },
                   {
                       "id":  "ui_inspector",
@@ -47,7 +47,7 @@
                       "name":  "Mod loader",
                       "version":  "0.5.4",
                       "file":  "updates/loader.zip",
-                      "sha256":  "7de1322ad4aaf6c2a5c7d9b7d24eb880c812bf2204f69c4ec7e179d12c484114",
+                      "sha256":  "3dbee076ad1170453b6179f8091cc73b6979a15ac3a0dc770ccb5aba64c60bfa",
                       "notes":  "- **Fixed: version numbers in the updates log** ran on from the line above. Each now has its own line with a gap, in bigger numbers."
                   }
               ]

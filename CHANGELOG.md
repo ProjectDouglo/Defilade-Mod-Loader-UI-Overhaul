@@ -1,5 +1,36 @@
 # Changelog
 
+## v13, 24 December 2026: a better lobby for guests, bases that stay removed, and enemies that keep attacking
+
+### Doug's Battle UI 0.13.0
+
+- **Pick men, then click a vehicle, and choose: FOLLOW IT or GET IN.** The buttons open under the vehicle. A right-click no longer sends them straight in. Engineers get REPAIR there too, and right-dragging for cover still works.
+- **UNLOAD AT DESTINATION.** The men get out by themselves where the vehicle stops, at the last stop if you gave it several with SHIFT. It counts for one trip, and is on the vehicle's panel as well.
+- **ORDERS buttons in an outpost's unit list.** Each unit has one. It opens what that unit can do right beside the list: fire mission, smoke, drone, grenades, stance and holding fire. The list stays open for the next unit.
+- **REMOVE THIS BASE.** A button on a base's panel, which asks you to click again to be sure. With a build card in hand you can also right-click a base or outpost twice.
+- **Fixed: a removed base came back.** In Defend and Frontlines it returned after two seconds, and online the host never heard that you removed it. Online, the host needs this mod too.
+- **A missile team says why it isn't firing:** packed up, setting up, holding fire, no enemy in sight, something in the way, too close, out of range or no missiles left.
+- **Clicking a helipad opens the AIR tab,** not ARMOUR.
+- **Town names have their letter:** TOWN A, TOWN B and so on, the same as on the flags at the top.
+- **Fixed: SHOW VISION seemed not to work.** The switch changed half a second late, so a second click turned it off again. All switches now change at once. Vehicles that have no vision to show no longer offer it.
+
+### Doug's Menu UI 2.15.0
+
+- **A new lobby for when somebody else hosts.** The map is large, the host's rules are a plain list, and only what you can change is a button: your seat, your colour and READY.
+- **YOUR COLOUR is a row of squares.** Click the one you want. Colours other players have are crossed out.
+- **Fixed: › on the map settings did nothing** when a friend was in your lobby or you clicked fast. It now works like ‹, in single player too.
+- **Accepting a Steam invite opens the lobby,** whichever menu page you are on.
+- **A big message while the host starts the match:** how long it has taken, about how long is left, which step it is on, and whether the host is still connected.
+- **Loading screens show the time** and about how long is left. The estimate comes from your own earlier matches, so the first of each kind has none.
+
+### Doug's Bug Fixes 0.5.0
+
+- **Fixed: enemy groups in Defend stopped on the way and just stood there.** Some waited two to three and a half minutes with nobody shooting at them, until you went to them. Now they get their attack order again after a minute, or after four if their bridge is still being laid. Online, the host needs this mod for it to work.
+
+### Doug's Tutorials 0.4.4
+
+- The lesson on repairs describes the new REPAIR button.
+
 ## v12, 24 December 2026: an easier multiplayer lobby, bot difficulty, and help for bases that are cut off
 
 ### Doug's Battle UI 0.12.0
