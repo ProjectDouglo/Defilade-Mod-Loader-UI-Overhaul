@@ -1,15 +1,15 @@
 # Defilade - Mod Loader & UI Overhaul v13
 
 Five mods for Defilade and a **MODS** screen to switch them on and off, in one folder.
+They redo the game's screens from the main menu to the battle, add lessons and fix some bugs.
 
 Windows only. Nothing else needs installing first.
-What's new in each update: [CHANGELOG.md](CHANGELOG.md).
 
-**To install it, go to [Install](#install).**
+**[Install](#install)** · **[A look through it](#a-look-through-it)** · **[Milestones](#milestones)** · **[The mods](#the-mods)** · **[Full changelog](CHANGELOG.md)**
 
-![Five screenshots of Defilade with the mods on: a desert battle with the squad panel, orders and build cards; the main menu; the lessons page with medals; the multiplayer lobby; and a battle seen from high up with the towns named](images/collage.jpg)
+![A match with the mods on: the army list at the top left, the squad's panel at the bottom left, its orders at the bottom, and the map and build cards on the right](images/battle.jpg)
 
-*A battle, the main menu, the lessons, the multiplayer lobby and a battle seen from high up, all with the mods on.*
+*A match with the mods on.*
 
 ## Game versions
 
@@ -38,42 +38,110 @@ After a game update, Steam may undo the install. If MODS has gone, run
 
 If you had an earlier version, install over it in the same way.
 
-## What it changes
+## A look through it
 
-### In a battle
+Screen by screen, in the order you meet them.
 
-- Every order is on the panels, with its key shown if it has one. Point at anything for an explanation.
-- Pick men, then click a vehicle: they can follow it or get in. They can also get out by themselves where it stops.
-- In an outpost's unit list, every unit has an **ORDERS** button that opens what it can do.
-- Forward bases have a **REMOVE THIS BASE** button. It asks you to click again before it takes the base down.
+### 1. Switch the mods on
 
-![The rifle squad panel, with its eight men, health, ammo and teamwork, and buttons for stance, fire, formation and other orders. A second panel has smoke, grenade, rocket and the attack plans](images/squad_panel.jpg)
+**MODS** on the main menu lists them, each with a switch and a page of details.
 
-*A rifle squad's panel. The small letters are the keys.*
+![The MODS page listing four mods, each with its version and a switch set to ON](images/mods_page.jpg)
 
-![An outpost in the snow with its list of units: two gunners, an observer, a mortar crew and a drone pilot, each with an ORDERS button. The mortar crew's orders are open beside the list: fire mission, smoke screen, smoke, grenade, stance, fire and stop](images/outpost_orders.jpg)
+### 2. The main menu
 
-*The units in an outpost. ORDERS opens what each one can do.*
+Everything is on one page. The box on the right explains whatever you point at.
 
-| | |
+![The main menu, with PLAY, LEARN TO PLAY, PLAY ONLINE and CONTINUE, and a box on the right that explains PLAY](images/main_menu.jpg)
+
+### 3. Learn the game
+
+Eight short lessons and four about the game modes, played on a real map. Each one you finish earns a medal.
+
+![The LEARN TO PLAY page: eight lessons, a full battle and four mode lessons, with gold medals on three of them](images/lessons.jpg)
+
+### 4. Set up a match
+
+Make a map: ‹ and › step through each setting, and the picture shows the map you will get.
+
+![The map generator, with a picture of the map on the left, settings for land, towns, nature and starts, and a box explaining the biome setting](images/map_generator.jpg)
+
+Then pick your side and the rules, or just press start.
+
+![The match setup page: three sides to choose from, the enemy and the rules with arrows, a summary of the match and a START MATCH button](images/match_setup.jpg)
+
+### 5. Play with friends
+
+The host sees every setting. One button sets how hard all the bots are.
+
+![The host's lobby: game modes along the top, bot difficulty, seats for both sides, the match settings with arrows, and the map](images/lobby_host.jpg)
+
+Guests see the map, the rules and only the buttons they can use.
+
+![The lobby as a guest sees it: both sides and their players, a row of colours, a large map and the match rules](images/lobby_guest.jpg)
+
+Once the host starts, everybody can see how long is left.
+
+![A page saying THE MATCH IS STARTING, with 0:21 on the clock, about 30 seconds to go, the three steps and the map](images/match_starting.jpg)
+
+### 6. Loading
+
+The time so far and about how long is left, worked out from your own earlier matches.
+
+![A loading screen for the map Tall Asfara, with 0:11 on the clock and about 25 seconds to go](images/loading.jpg)
+
+### 7. Command your men
+
+Health, ammo and every order in one panel, with the keys shown. The attack plans are beside it.
+
+![A rifle squad's panel with its eight men, health, ammo and teamwork, and buttons for stance, fire, formation and other orders. Beside it are smoke, grenade, rocket and the attack plans](images/squad_panel.jpg)
+
+### 8. Command your vehicles
+
+The same for a tank or carrier: hull, gun, ammo and crew.
+
+![A tank's panel with its hull, main gun, rounds, machine gun and crew, and buttons for its orders. Beside it are POP SMOKE, SHELL A SPOT and AIM IT YOURSELF](images/vehicle_panel.jpg)
+
+Pick men and click a vehicle to follow it or get in. They can get out by themselves where it stops.
+
+![A squad beside an armoured truck in the snow, with the buttons FOLLOW IT, GET IN and a switch for UNLOAD AT DESTINATION](images/ride_buttons.jpg)
+
+### 9. Build and supply
+
+Point at a card for what it does, its price, what is missing and how many men it carries.
+
+![The ARMOUR build cards, with a box beside them explaining the M2A3: what it does, its price, the men it takes, how many it carries and that it needs a factory](images/card_help.jpg)
+
+Click a base for its supply line, lorries and what you can buy there. Forward bases can be removed for good.
+
+![A headquarters in the snow with its panel open: supply line, ammunition, lorries, and a lorry, ammo truck and digger to buy](images/base_panel.jpg)
+
+### 10. Run an outpost
+
+**ORDERS** opens what each unit in it can do.
+
+![An outpost's list of units: two gunners, an observer, a mortar crew and a drone pilot, each with an ORDERS button. The mortar crew's orders are open beside the list](images/outpost_orders.jpg)
+
+### 11. See the whole front
+
+Zoom out for the towns, lettered as at the top of the screen, and who holds what.
+
+![The battlefield from high up: five towns named TOWN A to TOWN E, your ground in blue, the enemy's in red and a river between them](images/towns.jpg)
+
+## Milestones
+
+| Release | What it brought |
 |---|---|
-| ![The ARMOUR build cards, with a box beside them explaining the M2A3: what it does, its price, the men it takes and how many it carries](images/card_help.jpg) | ![A squad beside an armoured truck in the snow, with the buttons FOLLOW IT, GET IN and a switch for UNLOAD AT DESTINATION](images/ride_buttons.jpg) |
-| *Pointing at a build card shows what it is and what it costs.* | *The buttons for men and a vehicle.* |
+| **v1** | The MODS screen, and the new main menu and setup pages |
+| **v3** | The battle panels, the lessons, new multiplayer and Frontlines pages, and updates from inside the game |
+| **v4** | Loading pictures made for each map, and how many men each vehicle carries |
+| **v6** | New ticket and town bars, and one list for a building's floors |
+| **v8** | Better error logs, sent with one press |
+| **v10** | The AIR tab, outpost rings, new Frontlines and Defend bars, and camera keys |
+| **v12** | The new multiplayer lobby, one-click bot difficulty, and why a base is cut off |
+| **v13** | The guest lobby, buttons for riding in vehicles, outpost orders, bases that stay removed, and Defend enemies that keep attacking |
 
-### Menus and multiplayer
-
-- In somebody else's lobby you see the match settings and the map, and pick your own colour.
-- While the host starts the match, a page shows how long it has taken and about how long is left.
-- Map generator settings have arrows to go forward and back.
-- **LEARN TO PLAY** has short lessons, with a medal for each one you finish.
-- The **MODS** page switches each mod on or off.
-
-| | |
-|---|---|
-| ![The lobby as a guest sees it: both sides and their players, a row of colours, a large map with its settings, the match rules and the chat](images/lobby_guest.jpg) | ![A page saying THE MATCH IS STARTING, with 0:21 on the clock, about 30 seconds to go, the three steps, the map and the chat](images/match_starting.jpg) |
-| *The lobby when somebody else hosts.* | *Waiting for the host to start the match.* |
-| ![The map generator, with a picture of a desert map, settings for land, towns, nature and starts with arrows on them, and a box explaining the biome setting](images/map_generator.jpg) | ![The MODS page listing Doug's Battle UI, Bug Fixes, Menu UI and Tutorials, each with its version and a switch set to ON](images/mods_page.jpg) |
-| *The map generator.* | *The MODS page.* |
+Everything in between is in the [changelog](CHANGELOG.md).
 
 ## The mods
 
